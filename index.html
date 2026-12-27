@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* alte Links zum Konfigurator trugen die Zusammenstellung hier */ if (/[~;]/.test(decodeURIComponent(location.hash))) location.replace('konfigurator.html' + location.hash);</script>
+<title>Achtzig – Open-Source-Möbel: das Sofa, das mit umzieht</title>
+<meta name="description" content="Open-Source-Möbel: ein modulares Sofa zum Selberbauen, vier Teile, ein Mass, offene Baupläne. Mit Film, Konfigurator, Bauanimation und Zuschnittplänen.">
+<meta property="og:title" content="Achtzig – Open-Source-Möbel"><meta property="og:image" content="https://achtzig.ch/seite/bilder/familie-1280.jpg"><meta property="og:url" content="https://achtzig.ch/"><link rel="canonical" href="https://achtzig.ch/">
+<meta name="theme-color" content="#f3e3cc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='8' rx='3' fill='%23bf7a5e'/%3E%3Crect x='3' y='15' width='26' height='8' rx='2' fill='%23a3ae94'/%3E%3Cpath d='M6 23v5M26 23v5' stroke='%233a2b20' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="seite/schrift/alegreya-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="seite/seite.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf"><a class="marke" href="#oben">Achtzig</a>
+  <nav aria-label="Seite"><a href="#teile">Teile</a><a href="#matratze">Matratze</a><a href="#bauen">Bauen</a><a href="#formen">Formen</a><a class="knopf" href="konfigurator.html">Konfigurator</a></nav></header>
+
+<main id="inhalt">
+<section class="held" id="oben">
+  <div class="satz"><div><h1>Open-Source-Möbel</h1><p class="unter">Das Sofa, das mit umzieht</p></div>
+    <div><p>Die Pläne sind <a href="https://github.com/SBortz/achtzig">offen auf GitHub</a>: Du darfst sie nachbauen, verändern und weitergeben. Achtzig baust du selbst, aus Holz vom Baumarkt. Es besteht aus vier Teilen, die du immer wieder neu zusammensetzt. Als Polster passt eine ganz normale Matratze, oder du nimmst Schaum.</p>
+    <p class="wege"><a class="knopf voll" href="konfigurator.html">Sofa zusammenstellen</a><button class="knopf" data-film hidden>Film ansehen, 3 Minuten</button></p></div></div>
+  <picture><source media="(max-width:700px)" srcset="seite/bilder/familie-hoch.jpg"><img src="seite/bilder/familie-2560.jpg" srcset="seite/bilder/familie-1280.jpg 1280w, seite/bilder/familie-2560.jpg 2560w" sizes="100vw" width="2560" height="1440" alt="Familienzimmer mit rostrotem Ecksofa, Bücherregal und Spielsachen auf einem gestreiften Teppich" fetchpriority="high"></picture>
+  <p class="stand"><b>Noch ein Entwurf.</b> Alles hier ist gezeichnet und gerechnet, aber noch nicht gebaut. <a href="#stand">Was das heisst</a></p>
+</section>
+
+<section class="umzug">
+  <div class="text"><h2>Neue Wohnung, gleiche Teile</h2><p>Die Liegefläche muss jetzt nach rechts? Zwingen lösen, umstellen, wieder festziehen. Es bleibt kein Teil übrig, und du musst nichts dazukaufen.</p></div>
+  <video class="schleife breit" muted loop playsinline preload="none" poster="seite/bilder/umzug.jpg" data-src="seite/medien/umzug.mp4" aria-label="Von oben gesehen: Ein Sofa mit Liegefläche links wird zerlegt und mit Liegefläche rechts wieder zusammengesetzt"></video>
+</section>
+
+<section id="teile" class="studio">
+  <div class="text"><h2>Vier Teile, alle auf 80 Zentimeter</h2><p>Weil jedes Teil dasselbe Mass hat, passt jedes an jedes. Du kannst mit einem Sitz anfangen und später weiterbauen.</p></div>
+  <ul class="teile">
+    <li><img src="seite/bilder/teil-sitz.jpg" width="900" height="760" loading="lazy" alt="Sitz mit grünem Polster auf Holzrahmen"><h3>Sitz</h3><p>80 × 80 cm. Rahmen, Lattenrost und Polster.</p></li>
+    <li><img src="seite/bilder/teil-halb.jpg" width="900" height="760" loading="lazy" alt="Halber Sitz"><h3>Halber Sitz</h3><p>80 × 40 cm. Verlängert die Liegefläche oder steht als Hocker davor.</p></li>
+    <li><img src="seite/bilder/teil-seite.jpg" width="900" height="760" loading="lazy" alt="Sitz mit fester, bezogener Lehne"><h3>Sitz mit Lehne</h3><p>Dreh ihn, und aus der Rückenlehne wird die Armlehne. Für die Ecke gibt es ihn mit zwei Lehnen.</p></li>
+    <li><img src="seite/bilder/teil-kissen.jpg" width="900" height="760" loading="lazy" alt="Dickes Rückenkissen"><h3>Kissen</h3><p>14 cm dick. Die Lehne dahinter ist schräg, so sitzt du bequem.</p></li>
+  </ul>
+</section>
+
+<section id="matratze" class="studio">
+  <div class="text"><h2>Und darauf passt eine ganz normale Matratze</h2><p>Zwei Sitze und ein halber sind zusammen genau 80 × 200 Zentimeter. Das ist das gängigste Mass für Einzelbetten.</p><p class="wege"><a class="knopf voll" id="mlink" href="konfigurator.html">Sofa mit Matratze zusammenstellen</a></p></div>
+  <div class="massstab" role="img" aria-label="80 plus 80 plus 40 Zentimeter ergeben 200 Zentimeter"><div class="stuecke"><span style="flex:80">80</span><span style="flex:80">80</span><span style="flex:40">40</span></div><div class="ganz">200 cm</div></div>
+  <video class="schleife breit" muted loop playsinline preload="none" poster="seite/bilder/matratze.jpg" data-src="seite/medien/matratze.mp4" aria-label="Eine Matratze legt sich auf zwei ganze und einen halben Sitz, bekommt einen Bezug und Kissen"></video>
+  <div class="drei"><div><h3>Weniger Arbeit</h3><p>Kein Schaum zuschneiden, nur eine Hülle nähen statt drei.</p></div>
+    <div><h3>Gefedert sitzen</h3><p>Mit Taschenfedern gibt der Sitz nach wie bei einem gekauften Sofa. Nimm H3, ab 90 Kilo besser H4.</p></div>
+    <div><h3>Besuch über Nacht</h3><p>Kissen weg, Bettzeug drauf. Dein Gast schläft ohne Spalt in der Mitte.</p></div></div>
+  <figure class="nacht"><img src="seite/bilder/nacht-1920.jpg" width="1920" height="1080" loading="lazy" alt="Dachzimmer bei Nacht, das Sofa ist als Bett bezogen, die Kissen liegen daneben gestapelt"></figure>
+</section>
+
+<section class="studio" id="grundriss">
+  <div class="text"><h2>Links oder rechts, mit denselben Sitzen</h2><p>Jede Sitzfläche misst 80 × 80 Zentimeter, beim halben Sitz 80 × 40. Eine Lehne kommt immer aussen dazu, nie zwischen zwei Sitzen. Rahmen und Füsse reichen bis unter sie. Darum passt alles aneinander.</p></div>
+  <div class="grundriss"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 96 600 464" role="img" aria-label="Vier Sitzarten von oben mit Massen, darunter dasselbe Sofa mit Liegefläche links und rechts" font-family="inherit" fill="#33261c"><g transform="translate(60 120)"><rect x="0" y="0" width="80" height="80" rx="3" fill="#c99a5e" /><rect x="1" y="1" width="78" height="78" rx="3" fill="#a3ae94" /><text x="40" y="45" text-anchor="middle" font-size="15" font-weight="700">80 × 80</text><text x="40" y="108" text-anchor="middle" font-size="18" font-weight="700">ohne Lehne</text><text x="40" y="128" text-anchor="middle" font-size="14" font-weight="400">aussen 80 × 80 cm</text></g><g transform="translate(210 120)"><rect x="0" y="-15" width="80" height="95" rx="3" fill="#c99a5e" /><rect x="0.8" y="-14.200000000000001" width="78.4" height="13.4" rx="3" fill="#6f7d62" /><rect x="1" y="1" width="78" height="78" rx="3" fill="#a3ae94" /><text x="40" y="45" text-anchor="middle" font-size="15" font-weight="700">80 × 80</text><text x="40" y="108" text-anchor="middle" font-size="18" font-weight="700">mit Lehne</text><text x="40" y="128" text-anchor="middle" font-size="14" font-weight="400">aussen 80 × 95 cm</text></g><g transform="translate(360 120)"><rect x="-15" y="-15" width="95" height="95" rx="3" fill="#c99a5e" /><rect x="-14.200000000000001" y="-14.200000000000001" width="93.4" height="13.4" rx="3" fill="#6f7d62" /><rect x="-14.200000000000001" y="0.8" width="13.4" height="78.4" rx="3" fill="#6f7d62" /><rect x="1" y="1" width="78" height="78" rx="3" fill="#a3ae94" /><text x="40" y="45" text-anchor="middle" font-size="15" font-weight="700">80 × 80</text><text x="40" y="108" text-anchor="middle" font-size="18" font-weight="700">Ecke</text><text x="40" y="128" text-anchor="middle" font-size="14" font-weight="400">aussen 95 × 95 cm</text></g><g transform="translate(510 120)"><rect x="0" y="0" width="80" height="40" rx="3" fill="#c99a5e" /><rect x="1" y="1" width="78" height="38" rx="3" fill="#a3ae94" /><text x="40" y="26" text-anchor="middle" font-size="15" font-weight="700">80 × 40</text><text x="40" y="108" text-anchor="middle" font-size="18" font-weight="700">halber Sitz</text><text x="40" y="128" text-anchor="middle" font-size="14" font-weight="400">aussen 80 × 40 cm</text></g><g transform="translate(55 345)"><rect x="-15" y="-15" width="95" height="95" rx="3" fill="#c99a5e" /><rect x="-14.200000000000001" y="-14.200000000000001" width="93.4" height="13.4" rx="3" fill="#6f7d62" /><rect x="-14.200000000000001" y="0.8" width="13.4" height="78.4" rx="3" fill="#6f7d62" /><rect x="1" y="1" width="78" height="78" rx="3" fill="#a3ae94" /><rect x="0" y="80" width="80" height="80" rx="3" fill="#c99a5e" /><rect x="1" y="81" width="78" height="78" rx="3" fill="#a3ae94" /><rect x="0" y="160" width="80" height="40" rx="3" fill="#c99a5e" /><rect x="1" y="161" width="78" height="38" rx="3" fill="#a3ae94" /><rect x="80" y="-15" width="80" height="95" rx="3" fill="#c99a5e" /><rect x="80.80000000000001" y="-14.200000000000001" width="78.4" height="13.4" rx="3" fill="#6f7d62" /><rect x="81" y="1" width="78" height="78" rx="3" fill="#a3ae94" /><rect x="160" y="-15" width="95" height="95" rx="3" fill="#c99a5e" /><rect x="160.8" y="-14.200000000000001" width="93.4" height="13.4" rx="3" fill="#6f7d62" /><rect x="240.8" y="0.8" width="13.4" height="78.4" rx="3" fill="#6f7d62" /><rect x="161" y="1" width="78" height="78" rx="3" fill="#a3ae94" /></g><text x="175" y="318" text-anchor="middle" font-size="18" font-weight="700">Liegefläche links</text><g transform="translate(360 345)"><rect x="160" y="-15" width="95" height="95" rx="3" fill="#c99a5e" /><rect x="160.8" y="-14.200000000000001" width="93.4" height="13.4" rx="3" fill="#6f7d62" /><rect x="240.8" y="0.8" width="13.4" height="78.4" rx="3" fill="#6f7d62" /><rect x="161" y="1" width="78" height="78" rx="3" fill="#a3ae94" /><rect x="160" y="80" width="80" height="80" rx="3" fill="#c99a5e" /><rect x="161" y="81" width="78" height="78" rx="3" fill="#a3ae94" /><rect x="160" y="160" width="80" height="40" rx="3" fill="#c99a5e" /><rect x="161" y="161" width="78" height="38" rx="3" fill="#a3ae94" /><rect x="80" y="-15" width="80" height="95" rx="3" fill="#c99a5e" /><rect x="80.80000000000001" y="-14.200000000000001" width="78.4" height="13.4" rx="3" fill="#6f7d62" /><rect x="81" y="1" width="78" height="78" rx="3" fill="#a3ae94" /><rect x="-15" y="-15" width="95" height="95" rx="3" fill="#c99a5e" /><rect x="-14.200000000000001" y="-14.200000000000001" width="93.4" height="13.4" rx="3" fill="#6f7d62" /><rect x="-14.200000000000001" y="0.8" width="13.4" height="78.4" rx="3" fill="#6f7d62" /><rect x="1" y="1" width="78" height="78" rx="3" fill="#a3ae94" /></g><text x="480" y="318" text-anchor="middle" font-size="18" font-weight="700">dieselben Sitze, rechts</text></svg></div>
+</section>
+
+<section class="zimmer" aria-label="Beispiele in drei Wohnungen">
+  <div class="text"><h2>Drei Wohnungen, dieselben Teile</h2><div class="reiter" role="tablist" aria-label="Wohnung"></div></div>
+  <div class="buehne" id="buehne" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<section id="bauen" class="studio">
+  <div class="text"><h2>So wird es gebaut</h2><p>Den Zuschnitt macht der Baumarkt nach unserer Liste, alles rechtwinklig. Daheim bleiben ein paar kurze schräge Schnitte. Dafür brauchst du eine Stichsäge, dazu einen Akkuschrauber und für die Bezüge eine Nähmaschine. Den Holzrahmen kannst du sichtbar lassen oder auch mit Stoff beziehen.</p></div>
+  <div class="werk"><video id="bauvideo" muted playsinline preload="none" poster="seite/bilder/bauen.jpg" data-src="seite/medien/bauen.mp4" aria-label="Ein Sitz entsteht Schritt für Schritt, danach werden zwei Sitze verbunden"></video>
+  <ol id="schritte">
+    <li data-ab="4.1"><button><b>Vier Bretter werden ein Rahmen</b><span>Birkensperrholz, 18 mm, von innen geschraubt. Aussen siehst du keine Schraube.</span></button></li>
+    <li data-ab="6.5"><button><b>Füsse und Steg</b><span>Der Steg in der Mitte trägt die Latten mit.</span></button></li>
+    <li data-ab="10.0"><button><b>Lattenrost ausrollen</b><span>Die Latten hängen an zwei Gurten.</span></button></li>
+    <li data-ab="12.5"><button><b>Lehne einbauen</b><span>Drei gerade Bretter stehen schräg im Rahmen, davor kommt ein Brett.</span></button></li>
+    <li data-ab="20.0"><button><b>Sitze nebeneinanderstellen</b><span>Jede Seite passt an jede andere.</span></button></li>
+    <li data-ab="24.6"><button><b>Zwinge festziehen</b><span>Eine gewöhnliche Schraubzwinge hält zwei Sitze zusammen. Im Holz bleibt kein Loch.</span></button></li>
+  </ol></div>
+  <p class="wege"><a class="knopf voll" href="aufbau.html">Jeden Schritt in 3D ansehen</a><a class="knopf" href="zuschnitt.html">Pläne drucken</a></p>
+</section>
+
+<section id="formen">
+  <div class="text"><h2>Welche Form passt zu dir?</h2><p>Such dir einen Anfang aus. Im Konfigurator kannst du alles umstellen, Farben wählen und die Einkaufsliste ablesen.</p>
+  <div class="wahl" role="group" aria-label="Sitzpolster"><button data-p="m22" aria-pressed="true">Mit Matratze</button><button data-p="schaum" aria-pressed="false">Mit Schaum</button></div></div>
+  <ul class="formen" id="formenliste"></ul>
+</section>
+
+<section id="stand" class="ehrlich">
+  <div class="text"><h2>Was du vorher wissen solltest</h2></div>
+  <div class="fragen">
+    <details open><summary>Ist das schon einmal gebaut worden?</summary><p>Nein. Masse, Schrauben und Zuschnitte sind am Computer geprüft, die Festigkeit ist überschlagen. Belastet hat das Sofa noch niemand. Bau deshalb zuerst einen Sitz mit Lehne, lehn dich kräftig an, und kauf erst danach das Material für den Rest.</p></details>
+    <details><summary>Kann ich das kaufen?</summary><p>Nein, und das ist auch nicht geplant. Achtzig ist ein offenes Projekt zum Nachbauen, Verändern und Weitergeben. Was du an Material brauchst, steht für jede Form in der Einkaufsliste im Konfigurator.</p></details>
+    <details><summary>Wie lange dauert der Bau?</summary><p>Geschätzt 4 bis 6 Stunden je Sitz, 3 bis 5 zusätzlich je Lehne und 2 bis 4 je Bezug. Der kleinste Anfang ist ein Sessel. Für ein grosses Sofa mit Liegefläche rechnen wir mit 80 bis 140 Stunden.</p></details>
+    <details><summary>Halten die Lehnen, wenn man sich fest anlehnt?</summary><p>Jede Lehne steht auf drei schrägen Brettern, die unten im Rahmen verschraubt sind. Überschlagen hält sie rund 80 Kilo Zug an der Oberkante, mit Leim mehr. Ob etwas wackelt, zeigt erst das Musterstück.</p></details>
+    <details><summary>Muss das Holz sichtbar sein?</summary><p>Nein. Im Konfigurator gibt es den Rahmen auch mit Stoff bezogen. Der Nähplan und die Stoffmenge passen sich an. Auch dieser Bezug hält mit Klettband und lässt sich zum Waschen abziehen.</p></details>
+    <details><summary>Kann ich die Bezüge waschen?</summary><p>Ja, wenn du einen waschbaren Stoff nimmst. Polster und Kissen haben Reissverschlüsse, die Bezüge der Lehnen halten mit Klettband. Wasch den Stoff einmal vor dem Zuschneiden, damit er später nicht eingeht.</p></details>
+    <details><summary>Muss ich nähen können?</summary><p>Es sind gerade Nähte, dazu Reissverschlüsse. Wer das nicht mag, gibt die Schnittliste einer Näherei. Die Maschine braucht Nadeln für dicken Stoff.</p></details>
+  </div>
+</section>
+
+<section class="schluss">
+  <picture><source media="(max-width:700px)" srcset="seite/bilder/nische-hoch.jpg"><img src="seite/bilder/nische-1920.jpg" width="1920" height="1080" loading="lazy" alt="Helles Sofa, das genau in eine Fensternische passt"></picture>
+  <div class="text"><h2>Fang mit einem Sitz an</h2><p>Der Rest kann später kommen.</p><p class="wege"><a class="knopf voll" href="konfigurator.html">Sofa zusammenstellen</a><button class="knopf" data-film hidden>Film ansehen</button></p></div>
+</section>
+</main>
+<footer><p>Achtzig ist Open Source: Konstruktion und Pläne unter CERN-OHL-P, der Programmcode unter MIT. Bilder und Film stammen aus dem 3D-Modell, die Stimme im Film ist künstlich.</p><nav aria-label="Alle Seiten"><a href="konfigurator.html">Konfigurator</a><a href="aufbau.html">Aufbau in 3D</a><a href="zuschnitt.html">Pläne zum Drucken</a><a href="https://github.com/SBortz/achtzig">Quellcode auf GitHub</a></nav></footer>
+
+<dialog id="film" aria-label="Film über Achtzig"><button class="knopf" id="filmzu">Schliessen</button><video controls playsinline preload="none" poster="seite/bilder/familie-1280.jpg"><source src="seite/medien/film.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="seite/film.vtt"></video></dialog>
+<script type="module" src="seite/seite.js"></script>
+</body>
+</html>

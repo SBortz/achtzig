@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>ACHTZIG – Sofa zum Selberbauen</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body data-reiter="vorlage">
+<div id="szene"></div>
+<div id="griffe"></div>
+
+<header id="kopf">
+  <div id="name"><h1><a href="index.html">Achtzig</a></h1><p id="kennzahl"></p></div>
+  <nav id="oben">
+    <button id="zurueck" aria-label="Rückgängig" title="Rückgängig"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4"/><path d="M4 9h10a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button id="mitte" aria-label="Sofa in die Mitte holen" title="Sofa in die Mitte holen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+    <div id="mehr"><button id="teilen">Link kopieren</button><a class="knopf" data-seite="aufbau.html" href="aufbau.html">Aufbau</a><a class="knopf" data-seite="zuschnitt.html" href="zuschnitt.html">Mappe</a></div>
+    <button id="bauen" class="stark" aria-expanded="false">Bauplan</button>
+    <button id="mehrknopf" aria-label="Mehr" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></button>
+  </nav>
+</header>
+
+<div id="dock">
+  <aside id="blatt">
+    <section data-r="polster"><h2>Worauf sitzt du?</h2><div id="polsterart" class="karten"><button data-v="matratze">Fertige Matratze<small>80 × 200 cm, auch mit Federn</small></button><button data-v="schaum">Schaum<small>Selbst zugeschnitten, je Sitz ein Polster</small></button></div>
+      <div class="wahl" id="dicke" hidden><button data-v="m18">18</button><button data-v="m22">22</button><button data-v="m25">25 cm</button></div><p id="mhinweis" hidden></p><button id="modelle">Welche Matratzen passen?</button></section>
+    <section data-r="vorlage"><h2>Vorlagen</h2><div id="vorlagen"></div></section>
+    <section data-r="stoff"><h2>Bezug</h2><div id="stoffe" class="farben"></div></section>
+    <section data-r="stoff"><h2>Rahmen</h2><div id="rahmen" class="farben"></div></section>
+    <section data-r="stoff"><h2>Füsse</h2><div class="wahl" id="fusston"><button data-v="dunkel">Dunkel</button><button data-v="rahmen">Wie Rahmen</button></div></section>
+    <section data-r="masse"><h2>Lehnenhöhe</h2><div class="wahl" id="hoehe"><button data-v="klassisch">Normal</button><button data-v="hoch">Hoch</button></div></section>
+    <section data-r="masse"><h2>Sitzhöhe</h2><div class="wahl" id="fuss"><button data-v="normal">43 cm</button><button data-v="hoch">47 cm</button></div></section>
+  </aside>
+  <div id="auswahl" hidden></div>
+  <div id="ansicht">
+    <p id="legende" hidden><i></i>Schraubzwingen zwischen den Sitzen</p>
+    <div class="wahl" id="modus"><button data-v="fertig">Fertig</button><button data-v="aufbau">Schichten</button><button data-v="holz">Nur Holz</button></div>
+    <label class="regler">Auseinander <input id="explo" type="range" min="0" max="1" step="0.01" value="0"></label>
+    <label class="haken"><input id="kissenweg" type="checkbox"> Rückenkissen weg</label>
+    <div class="wahl" id="blick"><button data-v="schraeg">Schräg</button><button data-v="oben">Oben</button><button data-v="vorne">Vorne</button><button data-v="hinten">Hinten</button></div>
+  </div>
+  <nav id="reiter" aria-label="Einstellungen"><button data-r="vorlage">Vorlage</button><button data-r="polster">Matratze</button><button data-r="stoff">Material</button><button data-r="masse">Höhe</button><button data-r="ansicht">Ansicht</button></nav>
+</div>
+<div id="meldung" role="status"></div>
+
+<article id="plan" hidden>
+  <div id="plankopf"><h2>Bauplan</h2><button id="planzu" aria-label="Bauplan schliessen">×</button></div>
+  <div id="planinhalt"></div>
+</article>
+<script type="module" src="app.js"></script>
+</body>
+</html>

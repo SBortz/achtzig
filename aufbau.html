@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achtzig – so wird es gebaut</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="aufbau.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body data-druck>
+<div id="szene"></div>
+<svg id="linien"></svg><div id="marken"></div>
+<header id="kopf"><h1 id="titel">So wird es gebaut</h1><nav id="oben"><a class="knopf" id="heim" href="konfigurator.html">Konfigurator</a><a class="knopf" id="mappe" href="zuschnitt.html">Mappe</a></nav></header>
+<div id="dock">
+  <section id="karte"><div id="kurzwahl"><select id="kapitelwahl" aria-label="Kapitel"></select><select id="variantenwahl" aria-label="Ausführung"></select></div><div id="kapitel" class="wahl"></div><div id="varianten" class="wahl" hidden></div><div id="text"></div></section>
+  <div id="spieler">
+    <div class="wahl"><button id="vor" aria-label="Schritt zurück">◀</button><button id="spiel">Abspielen</button><button id="nach" aria-label="Schritt weiter">▶</button></div>
+    <div id="bahn"><div id="striche"></div><input id="zeit" type="range" min="0" max="1000" value="0" aria-label="Zeit"></div>
+    <button id="explo" aria-pressed="false">Explosion</button>
+    <button id="druck" hidden>Drucken</button>
+  </div>
+</div>
+<script type="module" src="aufbau.js"></script>
+</body>
+</html>

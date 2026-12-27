@@ -1,0 +1,10 @@
+{
+  "name": "achtzig",
+  "private": true,
+  "type": "module",
+  "description": "Open-Source-Möbel: ein modulares Sofa zum Selberbauen",
+  "license": "(MIT AND CERN-OHL-P-2.0)",
+  "homepage": "https://achtzig.ch",
+  "repository": "github:SBortz/achtzig",
+  "scripts": { "test": "node test.mjs", "start": "python3 -m http.server 8080" }
+}

@@ -1,0 +1,54 @@
+# Achtzig: Open-Source-Möbel
+
+**Das Sofa, das mit umzieht.** Ein modulares Sofa zum Selberbauen, aus Holz vom Baumarkt. Alle Sitze haben dasselbe Mass, 80 × 80 cm, und lassen sich immer wieder neu zusammenstellen.
+
+**[achtzig.ch](https://achtzig.ch)** · [Konfigurator](https://achtzig.ch/konfigurator.html) · [Zusammenbau in 3D](https://achtzig.ch/aufbau.html) · [Pläne zum Drucken](https://achtzig.ch/zuschnitt.html)
+
+![Konfigurator](vorschau.jpg)
+
+> **Noch nicht gebaut.** Masse, Schrauben und Zuschnitte sind am Computer geprüft, die Festigkeit ist überschlagen. Belastet hat das Sofa noch niemand. Bau zuerst einen einzelnen Sitz mit Lehne, lehn dich kräftig an, und kauf erst danach das Material für den Rest. Nachbau auf eigene Verantwortung.
+
+## So ist es gedacht
+
+- **Ein Raster:** Zwei ganze Sitze und ein halber sind zusammen 80 × 200 cm. Darauf passt eine normale Matratze, oder du nimmst Schaum.
+- **Zuschnitt im Baumarkt:** Alles Holz ist rechtwinklig. Daheim bleiben kurze schräge Schnitte mit der Stichsäge.
+- **Keine Löcher aussen:** Alle Schrauben kommen von innen. Die Sitze halten mit gewöhnlichen Schraubzwingen zusammen.
+- **Waschbar:** Bezüge halten mit Klettband und Reissverschluss.
+
+## Selbst ausprobieren
+
+Es ist eine statische Webseite ohne Bauschritt. Repo klonen, einen beliebigen Webserver starten, zum Beispiel:
+
+```sh
+python3 -m http.server 8080
+```
+
+Dann <http://localhost:8080> öffnen.
+
+## Wo was steckt
+
+| Datei | Inhalt |
+|---|---|
+| `system.js` | die Konstruktion: alle Masse, Teile, Schrauben, Stückliste. Alles andere liest daraus |
+| `szene.js`, `szenenbuch.js` | 3D-Darstellung und Bauschritte |
+| `app.js`, `aufbau.js`, `zuschnitt.js` | Konfigurator, Zusammenbau, Druckmappe |
+| `seite/` | Landingpage |
+| `video/` | Szenen des Films, ebenfalls aus `system.js` gerechnet |
+| `test.mjs` | prüft 612 Sitzvarianten: Überschneidungen, Schraubenlagen, Verschnitt (`npm test`) |
+| `uitest/` | Prüfung im Browser, braucht Playwright und einen laufenden Webserver |
+
+## Mitmachen
+
+Am meisten hilft gerade ein **gebauter Mustersitz**: Fotos, Masse, was gewackelt hat und was nicht passte. Schreib dazu ein [Issue](https://github.com/SBortz/achtzig/issues). Verbesserungen gern als Pull Request, vorher `npm test` laufen lassen.
+
+## Lizenzen
+
+- **Konstruktion, Pläne, Texte und Bilder:** [CERN Open Hardware Licence Version 2, Permissive](LICENSE-CERN-OHL-P-2.0.txt)
+- **Programmcode:** [MIT](LICENSE)
+- **three.js** in `vendor/`: MIT. **Alegreya Sans** in `seite/schrift/`: SIL Open Font License
+
+Nachbauen, verändern, weitergeben und verkaufen ist erlaubt.
+
+---
+
+*English: Achtzig ("eighty") is an open-source modular sofa you can build yourself from hardware-store wood, with a 3D configurator, step-by-step assembly and printable cutting plans. The design has not been built or load-tested yet. Site and plans are in German.*

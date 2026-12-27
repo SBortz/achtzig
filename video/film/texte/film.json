@@ -1,0 +1,324 @@
+[
+{
+"szene": 1,
+"titel": "Es passt nicht",
+"stille_vor": 0.5,
+"stille_nach": 1.6,
+"zeilen": [
+{
+"id": "s01a",
+"text": "Kennst du das? Das Sofa passt perfekt ins Wohnzimmer.",
+"pause": 0.5
+},
+{
+"id": "s01b",
+"text": "Und dann ziehst du um.",
+"pause": 0
+}
+]
+},
+{
+"szene": 2,
+"titel": "Die Idee",
+"stille_vor": 0.8,
+"stille_nach": 1.4,
+"zeilen": [
+{
+"id": "s02a",
+"text": "Darum haben wir eins entworfen, das sich anpasst.",
+"pause": 0.4
+},
+{
+"id": "s02b",
+"text": "Du baust es selbst, aus Holz vom Baumarkt. Der Bauplan ist offen für alle.",
+"pause": 0.6
+},
+{
+"id": "s02c",
+"text": "Es heisst: Achtzig.",
+"pause": 0
+}
+]
+},
+{
+"szene": 3,
+"titel": "Vier Teile",
+"stille_vor": 0.4,
+"stille_nach": 0.9,
+"zeilen": [
+{
+"id": "s03a",
+"text": "Achtzig, weil alles auf achtzig Zentimeter aufbaut.",
+"pause": 0.5
+},
+{
+"id": "s03b",
+"text": "Ein Sitz.",
+"pause": 0.5
+},
+{
+"id": "s03c",
+"text": "Ein halber Sitz.",
+"pause": 0.5
+},
+{
+"id": "s03d",
+"text": "Ein Sitz mit fester Lehne. Drehst du ihn, wird daraus die Armlehne.",
+"pause": 0.5
+},
+{
+"id": "s03e",
+"text": "Und ein dickes Kissen.",
+"pause": 0.4
+},
+{
+"id": "s03f",
+"text": "Mehr brauchst du nicht, um anzufangen.",
+"pause": 0
+}
+]
+},
+{
+"szene": 4,
+"titel": "Die Dachwohnung",
+"stille_vor": 1.0,
+"stille_nach": 2.4,
+"zeilen": [
+{
+"id": "s04a",
+"text": "In der kleinen Dachwohnung wird daraus ein Sofa für drei.",
+"pause": 0.4
+},
+{
+"id": "s04b",
+"text": "Gerade und schlank, es passt unter die Schräge.",
+"pause": 0
+}
+]
+},
+{
+"szene": 5,
+"titel": "Das Familienzimmer",
+"stille_vor": 1.0,
+"stille_nach": 2.2,
+"zeilen": [
+{
+"id": "s05a",
+"text": "Im Familienzimmer kommt eine Liegefläche dazu.",
+"pause": 0.4
+},
+{
+"id": "s05b",
+"text": "Und ein Tisch, für Kakao, Bücher und alles, was sonst auf dem Boden landet.",
+"pause": 0
+}
+]
+},
+{
+"szene": 6,
+"titel": "Das Loft",
+"stille_vor": 1.0,
+"stille_nach": 2.8,
+"zeilen": [
+{
+"id": "s06a",
+"text": "Und wer Filmabende liebt, baut gleich zwei Lümmelecken.",
+"pause": 0.4
+},
+{
+"id": "s06b",
+"text": "Kein Streit mehr, wer ausgestreckt liegen darf.",
+"pause": 0
+}
+]
+},
+{
+"szene": 7,
+"titel": "Dieselben Teile, neue Form",
+"stille_vor": 0.8,
+"stille_nach": 1.6,
+"zeilen": [
+{
+"id": "s07a",
+"text": "Das Schöne daran: Es bleiben immer dieselben Teile.",
+"pause": 0.5
+},
+{
+"id": "s07b",
+"text": "Schrauben lösen, umstellen, festziehen.",
+"pause": 0.5
+},
+{
+"id": "s07c",
+"text": "Neues Zimmer, neue Form.",
+"pause": 0
+}
+]
+},
+{
+"szene": 8,
+"titel": "Fällt dir was auf?",
+"stille_vor": 0.9,
+"stille_nach": 6.0,
+"zeilen": [
+{
+"id": "s08a",
+"text": "Und jetzt kommt unser Lieblingstrick.",
+"pause": 0.6
+},
+{
+"id": "s08b",
+"text": "Zwei Sitze und ein halber sind zusammen genau achtzig mal zweihundert Zentimeter.",
+"pause": 0.6
+},
+{
+"id": "s08c",
+"text": "Fällt dir was auf?",
+"pause": 3.0
+},
+{
+"id": "s08d",
+"text": "Das ist eine ganz normale Matratze.",
+"pause": 0
+}
+]
+},
+{
+"szene": 9,
+"titel": "Was in der Matratze steckt",
+"stille_vor": 0.5,
+"stille_nach": 1.8,
+"zeilen": [
+{
+"id": "s09a",
+"text": "Du kannst also einfach eine fertige Matratze auflegen. Auch eine mit Federkern, dann sitzt du schön gefedert.",
+"pause": 0.5
+},
+{
+"id": "s09b",
+"text": "Eine Hülle aus deinem Lieblingsstoff darüber, selbst genäht oder nähen lassen.",
+"pause": 0.5
+},
+{
+"id": "s09c",
+"text": "Dann noch die Kissen, hinten und an den Seiten, und niemand sieht mehr, dass darunter eine Matratze liegt.",
+"pause": 0
+}
+]
+},
+{
+"szene": 10,
+"titel": "Besuch über Nacht",
+"stille_vor": 1.0,
+"stille_nach": 3.0,
+"zeilen": [
+{
+"id": "s10a",
+"text": "Und wenn Besuch über Nacht bleibt?",
+"pause": 0.5
+},
+{
+"id": "s10b",
+"text": "Kissen weg, Bettzeug drauf.",
+"pause": 0.5
+},
+{
+"id": "s10c",
+"text": "Dein Gast schläft auf einer richtigen Matratze.",
+"pause": 0
+}
+]
+},
+{
+"szene": 11,
+"titel": "Ein Sitz entsteht",
+"stille_vor": 0.8,
+"stille_nach": 1.6,
+"zeilen": [
+{
+"id": "s11a",
+"text": "Und der Zusammenbau? Fang mit einem Sitz an.",
+"pause": 0.5
+},
+{
+"id": "s11b",
+"text": "Vier Bretter werden ein Rahmen.",
+"pause": 0.5
+},
+{
+"id": "s11c",
+"text": "Vier Füsse dran, ein Steg in die Mitte.",
+"pause": 0.5
+},
+{
+"id": "s11d",
+"text": "Oben rollst du den Lattenrost aus.",
+"pause": 0.5
+},
+{
+"id": "s11e",
+"text": "Für die Lehne stellst du drei Bretter schräg hinein, und eins kommt davor.",
+"pause": 0
+}
+]
+},
+{
+"szene": 12,
+"titel": "Verbinden",
+"stille_vor": 0.5,
+"stille_nach": 1.8,
+"zeilen": [
+{
+"id": "s12a",
+"text": "Die Sitze stellst du einfach nebeneinander.",
+"pause": 0.5
+},
+{
+"id": "s12b",
+"text": "Unten hält sie eine gewöhnliche Schraubzwinge. Einmal festziehen, fertig.",
+"pause": 0.6
+},
+{
+"id": "s12c",
+"text": "Im Holz bleibt kein einziges Loch. So kannst du jederzeit wieder umstellen.",
+"pause": 0
+}
+]
+},
+{
+"szene": 13,
+"titel": "Jetzt passt es",
+"stille_vor": 0.8,
+"stille_nach": 3.6,
+"zeilen": [
+{
+"id": "s13a",
+"text": "Matratze drauf, Kissen dran.",
+"pause": 0.7
+},
+{
+"id": "s13b",
+"text": "Und diesmal passt es genau in die Nische.",
+"pause": 0
+}
+]
+},
+{
+"szene": 14,
+"titel": "Fang mit einem Sitz an",
+"stille_vor": 0.8,
+"stille_nach": 4.5,
+"zeilen": [
+{
+"id": "s14a",
+"text": "Achtzig.",
+"pause": 0.5
+},
+{
+"id": "s14b",
+"text": "Such dir deine Form aus, hol dir den Bauplan, und fang mit einem einzigen Sitz an.",
+"pause": 0
+}
+]
+}
+]
