@@ -171,7 +171,7 @@ export default {
   "offen auf GitHub": "open on GitHub",
   ": Du darfst sie nachbauen, verändern und weitergeben. Achtzig baust du selbst, aus Holz vom Baumarkt. Es besteht aus vier Teilen, die du immer wieder neu zusammensetzt. Als Polster passt eine ganz normale Matratze, oder du nimmst Schaum.": ": you may build, change and share them. You make Achtzig yourself, from hardware-store wood. It consists of four parts that you can rearrange again and again. For the cushion, use an ordinary mattress or foam. The name is German for eighty.",
   "Sofa zusammenstellen": "Design your sofa",
-  "Film ansehen, 3 Minuten": "Watch the film, 3 minutes",
+  "Film ansehen, 3 Minuten": "Watch the film, English subtitles",
   "Familienzimmer mit rostrotem Ecksofa, Bücherregal und Spielsachen auf einem gestreiften Teppich": "Family room with a rust-red corner sofa, bookshelf and toys on a striped rug",
   "Noch ein Entwurf.": "Still a design.",
   "Alles hier ist gezeichnet und gerechnet, aber noch nicht gebaut.": "Everything here has been drawn and calculated, but not built yet.",

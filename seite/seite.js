@@ -1,5 +1,5 @@
 // Masse und Grundrisse kommen aus system.js, damit die Seite nie etwas anderes sagt als der Konfigurator.
-import { tr } from '../sprache.js';
+import { tr, EN } from '../sprache.js';
 import * as S from '../system.js'; import { packe } from '../zustand.js';
 const $ = i => document.getElementById(i), cm = v => Math.round(v / 10);
 const FARBE = { drei: '#a3ae94', recamiere: '#c98a6f', zwei: '#7f8fab', ecke: '#d6ab5c', sessel: '#cfa79b', tisch: '#d3b88c' }, INFO = { drei: tr('Gerade und klassisch'), recamiere: tr('Mit langer Liegefläche'), zwei: tr('Zwei Leute können ausgestreckt liegen'), ecke: tr('Platz für alle'), sessel: tr('Der kleinste Anfang'), tisch: tr('Mit Ablage statt Armlehne') };
@@ -37,4 +37,4 @@ const zeig = () => { let n = -1; ab.forEach((t, i) => { if (bv.currentTime >= t 
 li.forEach((l, i) => l.firstElementChild.onclick = () => { delete bv.dataset.halt; if (!bv.src) bv.src = bv.dataset.src; const los = () => { bv.currentTime = ab[i]; start(bv); }; if (bv.readyState) los(); else { bv.addEventListener('loadedmetadata', los, { once: true }); bv.load(); } });
 
 // Film
-const D = $('film'), fv = D.querySelector('video'); document.querySelectorAll('[data-film]').forEach(b => b.onclick = () => { D.showModal(); fv.play().catch(() => {}); }); $('filmzu').onclick = () => D.close(); D.onclose = () => fv.pause(); D.onclick = e => { if (e.target === D) D.close(); };
+const D = $('film'), fv = D.querySelector('video'); document.querySelectorAll('[data-film]').forEach(b => b.onclick = () => { D.showModal(); if (EN) for (const s of fv.textTracks) s.mode = s.language === 'en' ? 'showing' : 'disabled'; fv.play().catch(() => {}); }); $('filmzu').onclick = () => D.close(); D.onclose = () => fv.pause(); D.onclick = e => { if (e.target === D) D.close(); };
