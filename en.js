@@ -809,5 +809,5 @@ export default {
   "Achtzig in drei Minuten": "Achtzig in three minutes",
   "Film abspielen": "Play the film",
   "Sechs Sofas in verschiedenen Farben und Formen, von oben gesehen": "Six sofas in different colours and shapes, seen from above",
-  "Der Film kommt von YouTube und wird erst geladen, wenn du ihn startest.": "The film is in German with English subtitles. It comes from YouTube and only loads when you start it.",
+  "Der Film kommt von YouTube und wird erst geladen, wenn du ihn startest.": "The film comes from YouTube and only loads when you start it.",
 };
