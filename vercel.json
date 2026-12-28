@@ -30,6 +30,17 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.achtzig.ch"
+        }
+      ],
+      "destination": "https://achtzig.ch/",
+      "permanent": true
+    },
+    {
       "source": "/:pfad*",
       "has": [
         {
