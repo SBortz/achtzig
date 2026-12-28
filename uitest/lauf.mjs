@@ -7,7 +7,7 @@ const P = readFileSync(new URL('./pruefung.js', import.meta.url), 'utf8'), link 
 const b = await chromium.launch({ args: ['--no-sandbox', '--disable-dev-shm-usage', '--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=gl-egl'] }); let summe = 0;
 for (const [n, [w, h, mobil, schrift]] of Object.entries(G)) {
   if (nur && !nur.includes(n)) continue;
-  const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: !!mobil, hasTouch: !!mobil, deviceScaleFactor: mobil ? 2 : 1 }), p = await c.newPage(), funde = [], platz = {};
+  const c = await b.newContext({ viewport: { width: w, height: h }, locale: process.env.SPRACHE === 'en' ? 'en-GB' : 'de-CH', isMobile: !!mobil, hasTouch: !!mobil, deviceScaleFactor: mobil ? 2 : 1 }), p = await c.newPage(), funde = [], platz = {};
   await c.route(/livereload/, r => r.abort()); // ein Entwicklungsserver mit Neuladen würde den Test stören
   await c.addInitScript(P); p.on('pageerror', e => funde.push('SKRIPTFEHLER ' + e.message)); p.on('console', m => m.type() === 'error' && !/ERR_FAILED/.test(m.text()) && funde.push('KONSOLE ' + m.text()));
   const warte = (t = 350) => p.waitForTimeout(t), handy = w <= 820 || h <= 500;

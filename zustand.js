@@ -1,9 +1,10 @@
 // Zusammenstellung im Link: Module~Bezug~Rahmen~Rückenhöhe~Fusshöhe~(frei)~Polster~Fusston. Fehlt der letzte Teil (alte Links), gilt die Vorgabe «dunkel». Gleich für alle Seiten.
+import { tr } from './sprache.js';
 import * as S from './system.js';
-export const STOFFE = { nebel: ['Nebelgrau', 0xa9a8a3], sand: ['Sand', 0xcbb99c], salbei: ['Salbei', 0x7f8b72], rost: ['Rost', 0xa3553a], nacht: ['Nachtblau', 0x35455c], kohle: ['Anthrazit', 0x45464a] };
-export const RAHMEN = { birke: ['Birke geölt', 0xdcbd8c], nuss: ['Dunkel gebeizt', 0x6b452c], schwarz: ['Schwarz lackiert', 0x26262a], stoff: ['Mit Stoff bezogen', null] };
+export const STOFFE = { nebel: [tr('Nebelgrau'), 0xa9a8a3], sand: [tr('Sand'), 0xcbb99c], salbei: [tr('Salbei'), 0x7f8b72], rost: [tr('Rost'), 0xa3553a], nacht: [tr('Nachtblau'), 0x35455c], kohle: [tr('Anthrazit'), 0x45464a] };
+export const RAHMEN = { birke: [tr('Birke geölt'), 0xdcbd8c], nuss: [tr('Dunkel gebeizt'), 0x6b452c], schwarz: [tr('Schwarz lackiert'), 0x26262a], stoff: [tr('Mit Stoff bezogen'), null] };
 // Füsse: dunkel gebeizt ist Vorgabe (Entscheid 27.12.2026), «rahmen» = gleich wie der Rahmen
-export const FUSSTON = { dunkel: ['Dunkel gebeizt', 0x4a3324], rahmen: ['Wie der Rahmen', null] };
+export const FUSSTON = { dunkel: [tr('Dunkel gebeizt'), 0x4a3324], rahmen: [tr('Wie der Rahmen'), null] };
 export const fussFarbe = z => (z.fusston === 'rahmen' || z.rahmen === 'schwarz' ? RAHMEN[z.rahmen][1] ?? RAHMEN.birke[1] : FUSSTON.dunkel[1]);
 const oder = (o, k, sonst) => (Object.hasOwn(o, k ?? '') ? k : sonst);
 export const packe = z => [S.kodiere(z.mods), z.stoff, z.rahmen, z.hoehe, z.fuss, 'stoff', z.polster, z.fusston ?? 'dunkel'].join('~');

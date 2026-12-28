@@ -6,17 +6,18 @@
 <script>/* alte Links zum Konfigurator trugen die Zusammenstellung hier */ if (/[~;]/.test(decodeURIComponent(location.hash))) location.replace('konfigurator.html' + location.hash);</script>
 <title>Achtzig – Open-Source-Möbel: das Sofa, das mit umzieht</title>
 <meta name="description" content="Open-Source-Möbel: ein modulares Sofa zum Selberbauen, vier Teile, ein Mass, offene Baupläne. Mit Film, Konfigurator, Bauanimation und Zuschnittplänen.">
-<meta property="og:title" content="Achtzig – Open-Source-Möbel"><meta property="og:image" content="https://achtzig.ch/seite/bilder/familie-1280.jpg"><meta property="og:url" content="https://achtzig.ch/"><link rel="canonical" href="https://achtzig.ch/">
+<meta property="og:title" content="Achtzig – Open-Source-Möbel"><meta property="og:image" content="https://achtzig.ch/seite/bilder/familie-1280.jpg"><meta property="og:url" content="https://achtzig.ch/"><link rel="canonical" href="https://achtzig.ch/"><link rel="alternate" hreflang="de" href="https://achtzig.ch/?lang=de"><link rel="alternate" hreflang="en" href="https://achtzig.ch/?lang=en"><link rel="alternate" hreflang="x-default" href="https://achtzig.ch/">
 <meta name="theme-color" content="#f3e3cc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='8' rx='3' fill='%23bf7a5e'/%3E%3Crect x='3' y='15' width='26' height='8' rx='2' fill='%23a3ae94'/%3E%3Cpath d='M6 23v5M26 23v5' stroke='%233a2b20' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="seite/schrift/alegreya-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="seite/seite.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script>/* erst zeigen, wenn die Sprache steht */ try { const q = new URLSearchParams(location.search).get('lang') || localStorage.getItem('achtzig-sprache') || navigator.language; if (!/^de/i.test(q)) { document.documentElement.classList.add('wartet'); setTimeout(() => document.documentElement.classList.remove('wartet'), 2500); } } catch {}</script><style>.wartet body{visibility:hidden}</style>
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 <header class="kopf"><a class="marke" href="#oben">Achtzig</a>
-  <nav aria-label="Seite"><a href="#teile">Teile</a><a href="#matratze">Matratze</a><a href="#bauen">Bauen</a><a href="#formen">Formen</a><a class="knopf" href="konfigurator.html">Konfigurator</a></nav></header>
+  <nav aria-label="Seite"><a href="#teile">Teile</a><a href="#matratze">Matratze</a><a href="#bauen">Bauen</a><a href="#formen">Formen</a><button class="sprache" data-sprache hidden></button><a class="knopf" href="konfigurator.html">Konfigurator</a></nav></header>
 
 <main id="inhalt">
 <section class="held" id="oben">
@@ -103,6 +104,7 @@
 <footer><p>Achtzig ist Open Source: Konstruktion und Pläne unter CERN-OHL-P, der Programmcode unter MIT. Bilder und Film stammen aus dem 3D-Modell, die Stimme im Film ist künstlich.</p><nav aria-label="Alle Seiten"><a href="konfigurator.html">Konfigurator</a><a href="aufbau.html">Aufbau in 3D</a><a href="zuschnitt.html">Pläne zum Drucken</a><a href="https://github.com/SBortz/achtzig">Quellcode auf GitHub</a></nav></footer>
 
 <dialog id="film" aria-label="Film über Achtzig"><button class="knopf" id="filmzu">Schliessen</button><video controls playsinline preload="none" poster="seite/bilder/familie-1280.jpg"><source src="seite/medien/film.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="seite/film.vtt"></video></dialog>
+<script type="module" src="sprache.js"></script>
 <script type="module" src="seite/seite.js"></script>
 </body>
 </html>

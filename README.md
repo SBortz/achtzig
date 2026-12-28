@@ -1,5 +1,7 @@
 # Achtzig: Open-Source-Möbel
 
+*[English below](#english)*
+
 **Das Sofa, das mit umzieht.** Ein modulares Sofa zum Selberbauen, aus Holz vom Baumarkt. Alle Sitze haben dasselbe Mass, 80 × 80 cm, und lassen sich immer wieder neu zusammenstellen.
 
 **[achtzig.ch](https://achtzig.ch)** · [Konfigurator](https://achtzig.ch/konfigurator.html) · [Zusammenbau in 3D](https://achtzig.ch/aufbau.html) · [Pläne zum Drucken](https://achtzig.ch/zuschnitt.html)
@@ -32,6 +34,7 @@ Dann <http://localhost:8080> öffnen.
 | `system.js` | die Konstruktion: alle Masse, Teile, Schrauben, Stückliste. Alles andere liest daraus |
 | `szene.js`, `szenenbuch.js` | 3D-Darstellung und Bauschritte |
 | `app.js`, `aufbau.js`, `zuschnitt.js` | Konfigurator, Zusammenbau, Druckmappe |
+| `sprache.js`, `en.js` | Sprachwahl und englisches Wörterbuch. Deutsch steht im Code, `node uitest/texte.mjs` meldet jeden Satz ohne Übersetzung |
 | `seite/` | Landingpage |
 | `video/` | Szenen des Films, ebenfalls aus `system.js` gerechnet |
 | `test.mjs` | prüft 612 Sitzvarianten: Überschneidungen, Schraubenlagen, Verschnitt (`npm test`) |
@@ -51,4 +54,16 @@ Nachbauen, verändern, weitergeben und verkaufen ist erlaubt.
 
 ---
 
-*English: Achtzig ("eighty") is an open-source modular sofa you can build yourself from hardware-store wood, with a 3D configurator, step-by-step assembly and printable cutting plans. The design has not been built or load-tested yet. Site and plans are in German.*
+## English
+
+**The sofa that moves with you.** Achtzig (German for “eighty”) is an open-source modular sofa you can build yourself from hardware-store wood. Every seat has the same footprint, 80 × 80 cm, so you can rearrange them again and again. Two and a half seats take an ordinary 80 × 200 cm mattress, or you use foam.
+
+**[achtzig.ch](https://achtzig.ch/?lang=en)** · [Configurator](https://achtzig.ch/konfigurator.html?lang=en) · [Assembly in 3D](https://achtzig.ch/aufbau.html?lang=en) · [Plans to print](https://achtzig.ch/zuschnitt.html?lang=en)
+
+> **Not built yet.** Dimensions, screws and cuts have been checked on the computer, and the strength is a rough calculation. Nobody has put weight on the sofa yet. Build a single seat with a backrest first, lean on it hard, and only then buy the material for the rest. You build at your own risk.
+
+The website follows your browser language: German for German browsers, English for everyone else. A button switches between them. It is a static site with no build step: clone the repo, run `python3 -m http.server 8080` and open <http://localhost:8080>. All dimensions and parts live in `system.js`; `npm test` checks 612 seat variants.
+
+What helps most right now is a **built sample seat**: photos, measurements, what wobbled and what did not fit. Please open an [issue](https://github.com/SBortz/achtzig/issues), in English or German.
+
+Design, plans, texts and images: [CERN-OHL-P-2.0](LICENSE-CERN-OHL-P-2.0.txt). Code: [MIT](LICENSE).

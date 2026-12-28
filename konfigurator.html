@@ -7,6 +7,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="stil.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script>/* erst zeigen, wenn die Sprache steht */ try { const q = new URLSearchParams(location.search).get('lang') || localStorage.getItem('achtzig-sprache') || navigator.language; if (!/^de/i.test(q)) { document.documentElement.classList.add('wartet'); setTimeout(() => document.documentElement.classList.remove('wartet'), 2500); } } catch {}</script><style>.wartet body{visibility:hidden}</style>
 </head>
 <body data-reiter="vorlage">
 <div id="szene"></div>
@@ -17,7 +18,7 @@
   <nav id="oben">
     <button id="zurueck" aria-label="Rückgängig" title="Rückgängig"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4"/><path d="M4 9h10a5 5 0 0 1 0 10h-3"/></svg></button>
     <button id="mitte" aria-label="Sofa in die Mitte holen" title="Sofa in die Mitte holen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
-    <div id="mehr"><button id="teilen">Link kopieren</button><a class="knopf" data-seite="aufbau.html" href="aufbau.html">Aufbau</a><a class="knopf" data-seite="zuschnitt.html" href="zuschnitt.html">Mappe</a></div>
+    <div id="mehr"><button id="teilen">Link kopieren</button><a class="knopf" data-seite="aufbau.html" href="aufbau.html">Aufbau</a><a class="knopf" data-seite="zuschnitt.html" href="zuschnitt.html">Mappe</a><button data-sprache hidden></button></div>
     <button id="bauen" class="stark" aria-expanded="false">Bauplan</button>
     <button id="mehrknopf" aria-label="Mehr" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></button>
   </nav>
@@ -50,6 +51,7 @@
   <div id="plankopf"><h2>Bauplan</h2><button id="planzu" aria-label="Bauplan schliessen">×</button></div>
   <div id="planinhalt"></div>
 </article>
+<script type="module" src="sprache.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

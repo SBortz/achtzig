@@ -7,11 +7,12 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="aufbau.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script>/* erst zeigen, wenn die Sprache steht */ try { const q = new URLSearchParams(location.search).get('lang') || localStorage.getItem('achtzig-sprache') || navigator.language; if (!/^de/i.test(q)) { document.documentElement.classList.add('wartet'); setTimeout(() => document.documentElement.classList.remove('wartet'), 2500); } } catch {}</script><style>.wartet body{visibility:hidden}</style>
 </head>
 <body data-druck>
 <div id="szene"></div>
 <svg id="linien"></svg><div id="marken"></div>
-<header id="kopf"><h1 id="titel">So wird es gebaut</h1><nav id="oben"><a class="knopf" id="heim" href="konfigurator.html">Konfigurator</a><a class="knopf" id="mappe" href="zuschnitt.html">Mappe</a></nav></header>
+<header id="kopf"><h1 id="titel">So wird es gebaut</h1><nav id="oben"><a class="knopf" id="heim" href="konfigurator.html">Konfigurator</a><a class="knopf" id="mappe" href="zuschnitt.html">Mappe</a><button class="knopf" data-sprache hidden></button></nav></header>
 <div id="dock">
   <section id="karte"><div id="kurzwahl"><select id="kapitelwahl" aria-label="Kapitel"></select><select id="variantenwahl" aria-label="Ausführung"></select></div><div id="kapitel" class="wahl"></div><div id="varianten" class="wahl" hidden></div><div id="text"></div></section>
   <div id="spieler">
@@ -21,6 +22,7 @@
     <button id="druck" hidden>Drucken</button>
   </div>
 </div>
+<script type="module" src="sprache.js"></script>
 <script type="module" src="aufbau.js"></script>
 </body>
 </html>

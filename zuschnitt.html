@@ -6,14 +6,16 @@
 <title>Achtzig – Zuschnittmappe</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="zuschnitt.css">
+<script>/* erst zeigen, wenn die Sprache steht */ try { const q = new URLSearchParams(location.search).get('lang') || localStorage.getItem('achtzig-sprache') || navigator.language; if (!/^de/i.test(q)) { document.documentElement.classList.add('wartet'); setTimeout(() => document.documentElement.classList.remove('wartet'), 2500); } } catch {}</script><style>.wartet body{visibility:hidden}</style>
 </head>
 <body>
 <nav>
   <a id="heim" href="konfigurator.html">Konfigurator</a><a id="aufbau" href="aufbau.html">Aufbau ansehen</a><a id="muster" href="zuschnitt.html">Nur Mustersitz</a>
   <details id="auswahl"><summary>Blätter wählen</summary><span id="wahl"></span></details>
-  <button id="csv">Liste als CSV</button><button id="druck" class="stark">Drucken oder PDF</button>
+  <button data-sprache hidden></button><button id="csv">Liste als CSV</button><button id="druck" class="stark">Drucken oder PDF</button>
 </nav>
 <main id="mappe"></main>
+<script type="module" src="sprache.js"></script>
 <script type="module" src="zuschnitt.js"></script>
 </body>
 </html>

@@ -1,8 +1,9 @@
 // Masse und Grundrisse kommen aus system.js, damit die Seite nie etwas anderes sagt als der Konfigurator.
+import { tr } from '../sprache.js';
 import * as S from '../system.js'; import { packe } from '../zustand.js';
 const $ = i => document.getElementById(i), cm = v => Math.round(v / 10);
-const FARBE = { drei: '#a3ae94', recamiere: '#c98a6f', zwei: '#7f8fab', ecke: '#d6ab5c', sessel: '#cfa79b', tisch: '#d3b88c' }, INFO = { drei: 'Gerade und klassisch', recamiere: 'Mit langer Liegefläche', zwei: 'Zwei Leute können ausgestreckt liegen', ecke: 'Platz für alle', sessel: 'Der kleinste Anfang', tisch: 'Mit Ablage statt Armlehne' };
-const NAME = { sessel: 'Sessel mit Hocker' }, ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FARBE = { drei: '#a3ae94', recamiere: '#c98a6f', zwei: '#7f8fab', ecke: '#d6ab5c', sessel: '#cfa79b', tisch: '#d3b88c' }, INFO = { drei: tr('Gerade und klassisch'), recamiere: tr('Mit langer Liegefläche'), zwei: tr('Zwei Leute können ausgestreckt liegen'), ecke: tr('Platz für alle'), sessel: tr('Der kleinste Anfang'), tisch: tr('Mit Ablage statt Armlehne') };
+const NAME = { sessel: tr('Sessel mit Hocker') }, ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const mit = (polster, f) => { S.setzePolster(polster); try { return f(); } finally { S.setzePolster('schaum'); } };
 const link = (k, polster, stoff = 'nebel') => mit(polster, () => 'konfigurator.html#' + packe({ mods: S.ausVorlage(k), stoff, rahmen: 'birke', hoehe: 'klassisch', fuss: 'normal', polster }));
 
@@ -19,10 +20,10 @@ $('mlink').href = link('drei', 'm22');
 document.querySelectorAll('.wahl button').forEach(b => b.onclick = () => { document.querySelectorAll('.wahl button').forEach(q => q.setAttribute('aria-pressed', q === b)); formen(b.dataset.p); });
 
 // Drei Wohnungen
-const ZIMMER = [['dach', 'Dachwohnung', 'Ein gerades Sofa für drei. Es ist schlank genug für den Platz unter der Schräge.', 'drei', 'salbei', 'Dachzimmer mit hellgrünem Sofa unter der Schräge'], ['familie', 'Familie', 'Eine Liegefläche zum Vorlesen, und ein Tisch für alles, was sonst auf dem Boden landet.', 'recamiere', 'rost', 'Familienzimmer mit rostrotem Sofa und Liegefläche'], ['loft', 'Loft', 'Zwei Lümmelecken für lange Filmabende. So streitet niemand um den besten Platz.', 'zwei', 'nacht', 'Loft bei Nacht mit grossem blauem Sofa vor einer Backsteinwand']];
+const ZIMMER = [['dach', tr('Dachwohnung'), tr('Ein gerades Sofa für drei. Es ist schlank genug für den Platz unter der Schräge.'), 'drei', 'salbei', tr('Dachzimmer mit hellgrünem Sofa unter der Schräge')], ['familie', tr('Familie'), tr('Eine Liegefläche zum Vorlesen, und ein Tisch für alles, was sonst auf dem Boden landet.'), 'recamiere', 'rost', tr('Familienzimmer mit rostrotem Sofa und Liegefläche')], ['loft', tr('Loft'), tr('Zwei Lümmelecken für lange Filmabende. So streitet niemand um den besten Platz.'), 'zwei', 'nacht', tr('Loft bei Nacht mit grossem blauem Sofa vor einer Backsteinwand')]];
 const R = document.querySelector('.reiter'), Bü = $('buehne'); Bü.innerHTML = ZIMMER.map(([d, , , , , alt]) => `<img src="seite/bilder/${d}-1920.jpg" loading="lazy" width="1920" height="1080" alt="${alt}">`).join('') + '<div><p></p><a></a></div>';
 R.innerHTML = ZIMMER.map(([d, n]) => `<button role="tab" id="t-${d}" aria-controls="buehne">${n}</button>`).join('');
-const zimmer = i => { const q = ZIMMER[i]; [...R.children].forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; }); [...Bü.querySelectorAll('img')].forEach((b, k) => { b.classList.toggle('an', k === i); b.setAttribute('aria-hidden', k !== i); }); Bü.setAttribute('aria-labelledby', 't-' + q[0]); Bü.querySelector('p').textContent = q[2]; const a = Bü.querySelector('a'); a.href = link(q[3], 'schaum', q[4]); a.textContent = 'Diese Form öffnen'; };
+const zimmer = i => { const q = ZIMMER[i]; [...R.children].forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; }); [...Bü.querySelectorAll('img')].forEach((b, k) => { b.classList.toggle('an', k === i); b.setAttribute('aria-hidden', k !== i); }); Bü.setAttribute('aria-labelledby', 't-' + q[0]); Bü.querySelector('p').textContent = q[2]; const a = Bü.querySelector('a'); a.href = link(q[3], 'schaum', q[4]); a.textContent = tr('Diese Form öffnen'); };
 [...R.children].forEach((b, i) => { b.onclick = () => zimmer(i); b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: 2 }[e.key]; if (d) { const n = (i + d) % 3; zimmer(n); R.children[n].focus(); } }; }); zimmer(0);
 
 // Clips laufen nur, solange man sie sieht; ein Tipp hält sie an

@@ -1,5 +1,6 @@
 // ACHTZIG – das ganze Möbelsystem als Rechenlogik. Alle Masse in mm.
 // 3D-Ansicht, Stückliste und Zuschnitt lesen dieselben Teile; hier ändern heisst überall ändern.
+import { tr, dez } from './sprache.js';
 export const M = {
   fuss: 150, zarge: 120, kern: 120, auflage: 40, // Bodenfreiheit, Rahmenhöhe, Schaumlagen
   ply: 18, duenn: 5, kantholz: 44, wand: 150, polster: 160, // wand: so weit reicht der Rahmen an einer Lehnenseite über den Sitz hinaus
@@ -212,16 +213,16 @@ const nachbarn = (a, b) => verbindungen([a, b]).length > 0;
 // Räumt verdeckte Wände weg. Liefert null, wenn alles passt, sonst den Grund.
 export function pruefe(mods) {
   for (let i = 0; i < mods.length; i++) for (let j = i + 1; j < mods.length; j++)
-    if (schneidet(feld(mods[i]), feld(mods[j]))) return 'Da steht schon ein Modul.';
+    if (schneidet(feld(mods[i]), feld(mods[j]))) return tr('Da steht schon ein Modul.');
   for (const m of mods) for (const s of SEITEN)
     if (m.walls[s] && mods.some(o => o !== m && schneidet(wandFeld(m, s), feld(o)))) m.walls[s] = null;
-  for (const m of mods) if (SEITEN.every(s => m.walls[s])) return 'Vier Seitenteile um einen Sitz: da kommt niemand mehr hinein.';
+  for (const m of mods) if (SEITEN.every(s => m.walls[s])) return tr('Vier Seitenteile um einen Sitz: da kommt niemand mehr hinein.');
   for (const m of mods) if (m.w + m.d < 1600 && SEITEN.some(s => m.walls[s]) && !mods.some(o => o !== m && nachbarn(m, o)))
-    return 'Ein halber Sitz mit Seitenteil kippt allein. Er braucht einen Nachbarn.';
+    return tr('Ein halber Sitz mit Seitenteil kippt allein. Er braucht einen Nachbarn.');
   const w = waende(mods);
   for (let i = 0; i < w.length; i++) {
-    for (let j = i + 1; j < w.length; j++) if (schneidet(w[i].feld, w[j].feld)) return 'Hier würden zwei Seitenteile ineinanderstehen.';
-    if (mods.some(o => schneidet(w[i].feld, feld(o)))) return 'Für die Ecke dieses Seitenteils fehlt der Platz.';
+    for (let j = i + 1; j < w.length; j++) if (schneidet(w[i].feld, w[j].feld)) return tr('Hier würden zwei Seitenteile ineinanderstehen.');
+    if (mods.some(o => schneidet(w[i].feld, feld(o)))) return tr('Für die Ecke dieses Seitenteils fehlt der Platz.');
   }
   return null;
 }
@@ -385,7 +386,7 @@ export function stueckliste(mods, hoehe = 'klassisch', preise = PREISE, rahmenSt
     if (rahmenStoff) { const ba = bauart(m), r = masse([modul(0, 0, ba.w, ba.d, ba.q)], hoehe); for (const l of [r.b + 80, r.b, r.t, r.t]) st('Rahmen', 160, l + 40); klett += 4 * (r.b + r.t); if (m.top === 't') { const [tl, td] = tischTeile(m.w, m.d, m.walls).find(t => t.name === 'Tischplatte').cut; for (const l of [tl + 80, tl, td, td]) st('Rahmen', 180, l + 40); klett += 4 * (tl + td); } }
     if (m.top === 't') { teile.push(...tischTeile(m.w, m.d, m.walls)); gurt += 300; schrauben['4.5x30'] += 24; schrauben['4x20'] = (schrauben['4x20'] ?? 0) + 4; continue; }
     if (bedeckt.has(m)) continue;
-    schaum.kern.push({ name: 'Sitz', l: D, b: L }); schaum.auflage.push({ name: 'Sitz', l: D, b: L });
+    schaum.kern.push({ name: tr('Sitz'), l: D, b: L }); schaum.auflage.push({ name: tr('Sitz'), l: D, b: L });
     // Hülle fertig 10 mm kleiner als der Schaum, damit sie spannt. Möbelstoff oben und rundum, er greift 40 mm unter das Polster.
     st('Sitz Hülle', L + 30, D + 100 + 2 * ph); st('Sitz Seite', ph + 35, D + 30); st('Sitz Seite', ph + 35, D + 30); un('Sitz Unten', L + 30, D - 50);
     vlies += 2 * (D + ph) * L + 2 * ph * D; reiss += L + 50; klett += 2 * (L - 60);
@@ -420,23 +421,23 @@ export function stueckliste(mods, hoehe = 'klassisch', preise = PREISE, rahmenSt
   const letzte = plan.ply18.at(-1), breit = letzte ? Math.min(1250, Math.ceil((letzte.y + 20) / 100) * 100) : 0, tafeln = plan.ply18.length - 1 + breit / 1250;
   const flaeche = pl => pl.flatMap(t => t.teile).reduce((n, t) => n + t.l * t.b, 0) / 1.6e6; // Schaum wird auf Mass verkauft
   const kauf = [
-    ['ply18', `Birkensperrholz 18 mm, 250 × 125 cm${breit && breit < 1250 ? `, letzte Tafel nur 250 × ${breit / 10} cm` : ''}`, plan.ply18.length, 'Tafeln', tafeln],
-    ['ply5', `Pappelsperrholz 5 mm, 250 × 125 cm`, plan.ply5.length, 'Tafeln'],
-    ['kantholz', 'Rahmenholz 44 × 44 mm gehobelt, 240 cm', plan.kantholz.length, 'Stück'],
-    [polsterArt, `Matratze 80 × 200 cm, ${M.polster / 10} cm hoch, fest, Richtpreis`, matten.length, 'Stück'],
-    ['kern', `Kaltschaum RG 40, 5 kPa, ${M.kern / 10} cm, 200 × 80 cm (Sitzkern)`, plan.kern.length, 'Platten', flaeche(plan.kern) * M.kern / 120],
-    ['auflage', 'Kaltschaum RG 35, 2 bis 2,5 kPa, 4 cm, 200 × 80 cm (Auflage, Rückenkissen vorne)', plan.auflage.length, 'Platten', flaeche(plan.auflage)],
-    ['ruecken', 'Schaum RG 30, 1,5 bis 2 kPa, 10 cm, 200 × 80 cm (Rücken)', plan.ruecken.length, 'Platten', flaeche(plan.ruecken)],
-    ['wandschaum', 'Schaum 1 cm, 200 × 100 cm (Polster der Lehnen)', Math.ceil(wandflaeche / 2e6), 'Platten'],
-    ['stoff', 'Möbelstoff 140 cm breit, waschbar, ab 30 000 Martindale', stoffM, 'm'],
-    ['unterstoff', 'Einfacher Baumwollstoff 140 cm breit (Unterseiten, Laschen)', m(plan.unter.y * 1.05), 'm'],
-    ['vlies', 'Polstervlies, 150 cm breit', m(vlies * 1.15 / 1500), 'm'],
-    ['reiss', 'Endlosreissverschluss mit Schiebern', m(reiss * 1.05), 'm'],
-    ['klett', 'Klettband 25 mm: Hakenseite selbstklebend, Flauschseite zum Annähen, von beiden je', m(klett * 1.08), 'm'],
-    ['gurt', 'Gurtband 30 bis 40 mm (Rollroste)', m(gurt), 'm'],
-    ['zwinge', 'Schraubzwinge, 100 mm Spannweite, 50 mm Ausladung (hält zwei Sitze zusammen)', sMod, 'Stück'],
-    ...Object.entries(schrauben).map(([t, n]) => ['holzschraube', `Holzschraube ${t.replace('x', ' × ').replace('.', ',')}${/^(4x20|3.5x16)$/.test(t) ? '' : ', Teilgewinde'} (mit 10 % Reserve)`, Math.ceil(n * 1.1 / 10) * 10, 'Stück']),
-    ['klein', 'Holzleim, Sprühkleber, dünne Folie zum Einziehen der Polster, Garn, Schleifpapier, Holzöl, Holzbeize für die Füsse, Filzgleiter', mods.length ? 1 : 0, 'pauschal'],
+    ['ply18', tr`Birkensperrholz 18 mm, 250 × 125 cm${breit && breit < 1250 ? tr`, letzte Tafel nur 250 × ${breit / 10} cm` : ''}`, plan.ply18.length, tr('Tafeln'), tafeln],
+    ['ply5', tr`Pappelsperrholz 5 mm, 250 × 125 cm`, plan.ply5.length, tr('Tafeln')],
+    ['kantholz', tr('Rahmenholz 44 × 44 mm gehobelt, 240 cm'), plan.kantholz.length, tr('Stück')],
+    [polsterArt, tr`Matratze 80 × 200 cm, ${M.polster / 10} cm hoch, fest, Richtpreis`, matten.length, tr('Stück')],
+    ['kern', tr`Kaltschaum RG 40, 5 kPa, ${M.kern / 10} cm, 200 × 80 cm (Sitzkern)`, plan.kern.length, tr('Platten'), flaeche(plan.kern) * M.kern / 120],
+    ['auflage', tr('Kaltschaum RG 35, 2 bis 2,5 kPa, 4 cm, 200 × 80 cm (Auflage, Rückenkissen vorne)'), plan.auflage.length, tr('Platten'), flaeche(plan.auflage)],
+    ['ruecken', tr('Schaum RG 30, 1,5 bis 2 kPa, 10 cm, 200 × 80 cm (Rücken)'), plan.ruecken.length, tr('Platten'), flaeche(plan.ruecken)],
+    ['wandschaum', tr('Schaum 1 cm, 200 × 100 cm (Polster der Lehnen)'), Math.ceil(wandflaeche / 2e6), tr('Platten')],
+    ['stoff', tr('Möbelstoff 140 cm breit, waschbar, ab 30 000 Martindale'), stoffM, 'm'],
+    ['unterstoff', tr('Einfacher Baumwollstoff 140 cm breit (Unterseiten, Laschen)'), m(plan.unter.y * 1.05), 'm'],
+    ['vlies', tr('Polstervlies, 150 cm breit'), m(vlies * 1.15 / 1500), 'm'],
+    ['reiss', tr('Endlosreissverschluss mit Schiebern'), m(reiss * 1.05), 'm'],
+    ['klett', tr('Klettband 25 mm: Hakenseite selbstklebend, Flauschseite zum Annähen, von beiden je'), m(klett * 1.08), 'm'],
+    ['gurt', tr('Gurtband 30 bis 40 mm (Rollroste)'), m(gurt), 'm'],
+    ['zwinge', tr('Schraubzwinge, 100 mm Spannweite, 50 mm Ausladung (hält zwei Sitze zusammen)'), sMod, tr('Stück')],
+    ...Object.entries(schrauben).map(([t, n]) => ['holzschraube', tr`Holzschraube ${dez(t).replace('x', ' × ')}${/^(4x20|3.5x16)$/.test(t) ? '' : tr(', Teilgewinde')} (mit 10 % Reserve)`, Math.ceil(n * 1.1 / 10) * 10, tr('Stück')]),
+    ['klein', tr('Holzleim, Sprühkleber, dünne Folie zum Einziehen der Polster, Garn, Schleifpapier, Holzöl, Holzbeize für die Füsse, Filzgleiter'), mods.length ? 1 : 0, 'pauschal'],
   ].filter(k => k[2] > 0).map(([key, text, n, e, anteil]) => ({ key, text, n, e, chf: (anteil ?? n) * preise[key] }));
   const vol = t => (t.cut[1] ? t.cut[0] * t.cut[1] * (t.mat === 'ply18' ? 18 : 5) : t.s[0] * t.s[1] * t.s[2]) / 1e9;
   const gewicht = teile.reduce((g, t) => g + vol(t) * (t.mat === 'ply18' ? 680 : 480), 0) +
@@ -449,12 +450,12 @@ let nr = 0;
 export const modul = (x, z, w = 800, d = 800, walls = '----', top = 'p') => ({ id: ++nr, x, z, w, d, top, walls: Object.fromEntries(SEITEN.map((s, i) => [s, walls[i] === '-' ? null : walls[i] === 'A' ? 'W' : walls[i]])) });
 const m = (x, z, w, d, wl, t) => [x * 10, z * 10, w * 10, d * 10, wl, t];
 export const VORLAGEN = {
-  recamiere: { name: 'Récamiere', info: 'Mit langer Liegefläche', mm: [m(0, 0, 80, 80, 'L--L'), m(0, 80, 80, 80, '----'), m(0, 160, 80, 40, '----'), m(80, 0, 80, 80, 'L---'), m(160, 0, 80, 80, 'L---'), m(240, 0, 40, 80, 'LL--')], m: [m(0, 0, 80, 80, 'L--L'), m(0, 80, 80, 80, '----'), m(0, 160, 80, 40, '----'), m(80, 0, 80, 80, 'L---'), m(160, 0, 80, 80, 'LL--')] },
-  zwei: { name: 'Zwei Lümmelecken', info: 'Links und rechts gleichwertig', mm: [m(0, 0, 80, 80, 'L--L'), m(0, 80, 80, 80, '----'), m(0, 160, 80, 40, '----'), m(80, 0, 80, 80, 'L---'), m(160, 0, 80, 80, 'L---'), m(240, 0, 40, 80, 'L---'), m(280, 0, 80, 80, 'LL--'), m(280, 80, 80, 80, '----'), m(280, 160, 80, 40, '----')], m: [m(0, 0, 80, 80, 'L--L'), m(0, 80, 80, 80, '----'), m(0, 160, 80, 40, '----'), m(80, 0, 80, 80, 'L---'), m(160, 0, 80, 80, 'LL--'), m(160, 80, 80, 80, '----'), m(160, 160, 80, 40, '----')] },
-  drei: { name: 'Dreisitzer', info: 'Gerade, klassisch', mm: [m(0, 0, 80, 80, 'L--L'), m(80, 0, 80, 80, 'L---'), m(160, 0, 40, 80, 'LL--')], m: [m(0, 0, 80, 80, 'L--L'), m(80, 0, 80, 80, 'L---'), m(160, 0, 80, 80, 'LL--')] },
-  ecke: { name: 'Ecksofa', info: 'Platz für alle', mm: [m(0, 0, 80, 80, 'L--L'), m(0, 80, 80, 80, '---L'), m(0, 160, 80, 40, '--LL'), m(80, 0, 80, 80, 'L---'), m(160, 0, 80, 80, 'L---'), m(240, 0, 40, 80, 'LL--')], m: [m(0, 0, 80, 80, 'L--L'), m(80, 0, 80, 80, 'L---'), m(160, 0, 80, 80, 'LL--'), m(0, 80, 80, 80, '---L'), m(0, 160, 80, 80, '--LL')] },
-  sessel: { name: 'Sessel + Hocker', info: 'Der kleinste Anfang', m: [m(0, 0, 80, 80, 'LW-W'), m(0, 120, 80, 40, '----')] },
-  tisch: { name: 'Sofa mit Tisch', info: 'Ablage statt Armlehne', mm: [m(0, 0, 80, 80, 'L--L'), m(80, 0, 80, 80, 'L---'), m(160, 0, 40, 80, 'L---'), m(200, 0, 40, 80, 'W---', 't')], m: [m(0, 0, 80, 80, 'L--L'), m(80, 0, 80, 80, 'L---'), m(160, 0, 40, 80, 'W---', 't')] },
+  recamiere: { name: tr('Récamiere'), info: tr('Mit langer Liegefläche'), mm: [m(0, 0, 80, 80, 'L--L'), m(0, 80, 80, 80, '----'), m(0, 160, 80, 40, '----'), m(80, 0, 80, 80, 'L---'), m(160, 0, 80, 80, 'L---'), m(240, 0, 40, 80, 'LL--')], m: [m(0, 0, 80, 80, 'L--L'), m(0, 80, 80, 80, '----'), m(0, 160, 80, 40, '----'), m(80, 0, 80, 80, 'L---'), m(160, 0, 80, 80, 'LL--')] },
+  zwei: { name: tr('Zwei Lümmelecken'), info: tr('Links und rechts gleichwertig'), mm: [m(0, 0, 80, 80, 'L--L'), m(0, 80, 80, 80, '----'), m(0, 160, 80, 40, '----'), m(80, 0, 80, 80, 'L---'), m(160, 0, 80, 80, 'L---'), m(240, 0, 40, 80, 'L---'), m(280, 0, 80, 80, 'LL--'), m(280, 80, 80, 80, '----'), m(280, 160, 80, 40, '----')], m: [m(0, 0, 80, 80, 'L--L'), m(0, 80, 80, 80, '----'), m(0, 160, 80, 40, '----'), m(80, 0, 80, 80, 'L---'), m(160, 0, 80, 80, 'LL--'), m(160, 80, 80, 80, '----'), m(160, 160, 80, 40, '----')] },
+  drei: { name: tr('Dreisitzer'), info: tr('Gerade, klassisch'), mm: [m(0, 0, 80, 80, 'L--L'), m(80, 0, 80, 80, 'L---'), m(160, 0, 40, 80, 'LL--')], m: [m(0, 0, 80, 80, 'L--L'), m(80, 0, 80, 80, 'L---'), m(160, 0, 80, 80, 'LL--')] },
+  ecke: { name: tr('Ecksofa'), info: tr('Platz für alle'), mm: [m(0, 0, 80, 80, 'L--L'), m(0, 80, 80, 80, '---L'), m(0, 160, 80, 40, '--LL'), m(80, 0, 80, 80, 'L---'), m(160, 0, 80, 80, 'L---'), m(240, 0, 40, 80, 'LL--')], m: [m(0, 0, 80, 80, 'L--L'), m(80, 0, 80, 80, 'L---'), m(160, 0, 80, 80, 'LL--'), m(0, 80, 80, 80, '---L'), m(0, 160, 80, 80, '--LL')] },
+  sessel: { name: tr('Sessel + Hocker'), info: tr('Der kleinste Anfang'), m: [m(0, 0, 80, 80, 'LW-W'), m(0, 120, 80, 40, '----')] },
+  tisch: { name: tr('Sofa mit Tisch'), info: tr('Ablage statt Armlehne'), mm: [m(0, 0, 80, 80, 'L--L'), m(80, 0, 80, 80, 'L---'), m(160, 0, 40, 80, 'L---'), m(200, 0, 40, 80, 'W---', 't')], m: [m(0, 0, 80, 80, 'L--L'), m(80, 0, 80, 80, 'L---'), m(160, 0, 40, 80, 'W---', 't')] },
 };
 // «mm»: dieselbe Idee in 2-Meter-Stücken, damit überall ganze Matratzen liegen
 export const ausVorlage = k => (polsterArt === 'schaum' ? VORLAGEN[k].m : VORLAGEN[k].mm ?? VORLAGEN[k].m).map(a => modul(...a));
@@ -474,7 +475,7 @@ export function dekodiere(t) {
 export function bauart(m) {
   let w = m.w, d = m.d, q = SEITEN.map(k => (m.walls[k] ? 'L' : '-')).join(''), best = null; const wert = t => (t[0] !== '-' ? 8 : 0) + (t[3] !== '-' ? 4 : 0) + (t[1] !== '-' ? 2 : 0) + (t[2] !== '-' ? 1 : 0) + (t[0] === 'L' ? .5 : 0);
   for (let i = 0; i < 4; i++) { if (w >= d && (!best || wert(q) > wert(best.q))) best = { w, d, q }; q = q[3] + q.slice(0, 3); [w, d] = [d, w]; }
-  const n = [...best.q].filter(c => c !== '-').length, ecke = n === 2 && best.q[0] !== '-' && (best.q[3] !== '-' || best.q[1] !== '-'), halb = best.d < 800, a = halb ? 'Halber Sitz' : 'Sitz';
-  return { ...best, key: [best.w, best.d, best.q].join(), name: n === 0 ? a : n === 1 ? `${a} mit Lehne` : ecke ? (halb ? `Halbe Ecke ${best.q[3] !== '-' ? 'links' : 'rechts'}` : 'Ecke') : n === 2 ? `${a} mit zwei Lehnen` : halb ? 'Halber Sessel' : 'Sessel' };
+  const n = [...best.q].filter(c => c !== '-').length, ecke = n === 2 && best.q[0] !== '-' && (best.q[3] !== '-' || best.q[1] !== '-'), halb = best.d < 800, a = halb ? tr('Halber Sitz') : tr('Sitz');
+  return { ...best, key: [best.w, best.d, best.q].join(), name: n === 0 ? a : n === 1 ? tr`${a} mit Lehne` : ecke ? (halb ? tr`Halbe Ecke ${best.q[3] !== '-' ? tr('links') : tr('rechts')}` : tr('Ecke')) : n === 2 ? tr`${a} mit zwei Lehnen` : halb ? tr('Halber Sessel') : tr('Sessel') };
 }
 export const holzKg = teile => teile.reduce((g, t) => g + (t.cut[1] ? t.cut[0] * t.cut[1] * (t.mat === 'ply18' ? 18 : 5) : t.s[0] * t.s[1] * t.s[2]) / 1e9 * (t.mat === 'ply18' ? 680 : 480), 0);

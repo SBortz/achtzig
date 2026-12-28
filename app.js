@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { tr, dez, EN } from './sprache.js';
 import * as S from './system.js';
 import { BEISPIELE, WORAUF } from './matratzen.js';
 import { STOFFE, RAHMEN, fussFarbe, packe, packeAus, ausHash } from './zustand.js';
@@ -132,10 +133,10 @@ function gruppeWahl(eintraege) { const d = document.createElement('div'); d.clas
 
 function oberflaeche() {
   const g = S.masse(z.mods, z.hoehe), l = S.liegeflaeche(z.mods), cm = v => v / 10;
-  $('kennzahl').textContent = `${cm(g.b)} × ${cm(g.t)} × ${cm(g.h)} cm` + (l[0] >= 800 && l[1] >= 2000 ? `, liegen auf ${cm(l[0])} × ${cm(l[1])}` : '');
+  $('kennzahl').textContent = `${cm(g.b)} × ${cm(g.t)} × ${cm(g.h)} cm` + (l[0] >= 800 && l[1] >= 2000 ? tr`, liegen auf ${cm(l[0])} × ${cm(l[1])}` : '');
   const mt = S.matratzen(z.mods), rest = z.mods.filter(m => m.top === 'p').length - mt.flatMap(q => q.mods).length, an = z.polster !== 'schaum';
   $('dicke').hidden = !an; $('mhinweis').hidden = !an;
-  if (an && !mt.length) $('mhinweis').textContent = 'Eine Matratze braucht zwei ganze Sitze und einen halben in einer Reihe. Hier bleibt es bei Schaum.'; else $('mhinweis').textContent = `${mt.length} ${mt.length === 1 ? 'Matratze' : 'Matratzen'} 80 × 200` + (rest ? `, dazu ${rest} Polster aus Schaum` : '');
+  if (an && !mt.length) $('mhinweis').textContent = tr('Eine Matratze braucht zwei ganze Sitze und einen halben in einer Reihe. Hier bleibt es bei Schaum.'); else $('mhinweis').textContent = (mt.length === 1 ? tr('1 Matratze 80 × 200') : tr`${mt.length} Matratzen 80 × 200`) + (rest ? tr`, dazu ${rest} Polster aus Schaum` : '');
   for (const b of $('fuss').children) b.textContent = S.sitzhoehe(b.dataset.v) / 10 + ' cm';
   for (const b of $('polsterart').children) b.classList.toggle('an', (b.dataset.v === 'schaum') !== an);
   $('legende').hidden = modus === 'fertig' || !S.verbindungen(z.mods).length;
@@ -145,27 +146,27 @@ function oberflaeche() {
     const s = document.createElement('small'); s.textContent = v.info; b.append(s); return b;
   }));
   for (const [id, liste, key] of [['stoffe', STOFFE, 'stoff'], ['rahmen', RAHMEN, 'rahmen']])
-    $(id).replaceChildren(...Object.entries(liste).map(([k, [n, c]]) => { const b = knopf('', () => aendere(() => z[key] = k, vorlage), z[key] === k, n); b.style.background = '#' + (c ?? STOFFE[z.stoff][1]).toString(16).padStart(6, '0'); if (c === null) { b.textContent = 'Mit Stoff'; b.className += ' wort'; b.style.background = ''; } return b; }));
+    $(id).replaceChildren(...Object.entries(liste).map(([k, [n, c]]) => { const b = knopf('', () => aendere(() => z[key] = k, vorlage), z[key] === k, n); b.style.background = '#' + (c ?? STOFFE[z.stoff][1]).toString(16).padStart(6, '0'); if (c === null) { b.textContent = tr('Mit Stoff'); b.className += ' wort'; b.style.background = ''; } return b; }));
   for (const [id, wert] of [['hoehe', z.hoehe], ['fuss', z.fuss], ['fusston', z.fusston], ['dicke', z.polster], ['modus', modus]]) for (const b of $(id).children) b.classList.toggle('an', b.dataset.v === wert);
 
   const m = z.mods.find(a => a.id === wahl), A = $('auswahl'); A.hidden = !m; document.body.classList.toggle('gewaehlt', !!m); griffe = []; $('griffe').replaceChildren();
   if (!m) return;
-  const titel = document.createElement('b'); titel.textContent = `${m.top === 't' ? 'Tisch' : 'Sitz'} ${cm(m.w)} × ${cm(m.d)}`;
+  const titel = document.createElement('b'); titel.textContent = `${m.top === 't' ? tr('Tisch') : tr('Sitz')} ${cm(m.w)} × ${cm(m.d)}`;
   const mach = f => () => aendere(f), ganz = m.w + m.d === 1600;
   A.replaceChildren(titel,
-    gruppeWahl([knopf('Polster', mach(() => m.top = 'p'), m.top === 'p'), knopf('Tisch', mach(() => m.top = 't'), m.top === 't')]),
-    gruppeWahl([knopf('Ganz', mach(() => { m.w = m.d = 800; }), ganz), knopf('Halb', mach(() => { if (ganz) m.d = 400; }), !ganz)]),
-    knopf('Drehen', mach(() => { const [n, e, s, w] = S.SEITEN.map(q => m.walls[q]); m.walls = { N: w, E: n, S: e, W: s }; [m.w, m.d] = [m.d, m.w]; })),
-    knopf('Entfernen', () => { if (z.mods.length === 1) return melde('Ein Modul muss stehen bleiben.'); aendere(() => { z.mods = z.mods.filter(a => a !== m); wahl = null; }); }),
-    gruppeWahl([(() => { const t = document.createElement('span'); t.textContent = 'Anbauen:'; t.style.cssText = 'align-self:center;padding:0 8px 0 10px'; return t; })(), knopf('ganz', () => { halbNeu = false; oberflaeche(); }, !halbNeu), knopf('halb', () => { halbNeu = true; oberflaeche(); }, halbNeu)]),
-    Object.assign(knopf('Fertig', () => { wahl = null; baue(); oberflaeche(); }), { id: 'fertig', className: 'stark' }));
-  const NAME = { L: 'mit Kissen', W: 'ohne Kissen' }, FOLGE = { null: 'L', L: 'W', W: null };
+    gruppeWahl([knopf(tr('Polster'), mach(() => m.top = 'p'), m.top === 'p'), knopf(tr('Tisch'), mach(() => m.top = 't'), m.top === 't')]),
+    gruppeWahl([knopf(tr('Ganz'), mach(() => { m.w = m.d = 800; }), ganz), knopf(tr('Halb'), mach(() => { if (ganz) m.d = 400; }), !ganz)]),
+    knopf(tr('Drehen'), mach(() => { const [n, e, s, w] = S.SEITEN.map(q => m.walls[q]); m.walls = { N: w, E: n, S: e, W: s }; [m.w, m.d] = [m.d, m.w]; })),
+    knopf(tr('Entfernen'), () => { if (z.mods.length === 1) return melde(tr('Ein Modul muss stehen bleiben.')); aendere(() => { z.mods = z.mods.filter(a => a !== m); wahl = null; }); }),
+    gruppeWahl([(() => { const t = document.createElement('span'); t.textContent = tr('Anbauen:'); t.style.cssText = 'align-self:center;padding:0 8px 0 10px'; return t; })(), knopf(tr('ganz'), () => { halbNeu = false; oberflaeche(); }, !halbNeu), knopf(tr('halb'), () => { halbNeu = true; oberflaeche(); }, halbNeu)]),
+    Object.assign(knopf(tr('Fertig'), () => { wahl = null; baue(); oberflaeche(); }), { id: 'fertig', className: 'stark' }));
+  const NAME = { L: tr('mit Kissen'), W: tr('ohne Kissen') }, FOLGE = { null: 'L', L: 'W', W: null };
   for (const s of S.SEITEN) {
     const probe = { ...m, walls: {} }, zu = z.mods.some(o => o !== m && S.pruefe([{ ...o, walls: {} }, { ...probe, x: m.x + RICHTUNG[s][0] * 100, z: m.z + RICHTUNG[s][1] * 100 }]));
     if (zu) continue;
     const el = document.createElement('div');
-    el.append(knopf('+', () => aendere(() => { const n = nachbar(m, s, halbNeu); z.mods.push(n); wahl = n.id; m.walls[s] = null; }), false, 'Modul hier anbauen'),
-      knopf(m.walls[s] ? NAME[m.walls[s]] : 'Lehne +', () => aendere(() => m.walls[s] = FOLGE[m.walls[s]]), false, 'Lehne wechseln: mit Kissen, ohne Kissen, keine'));
+    el.append(knopf('+', () => aendere(() => { const n = nachbar(m, s, halbNeu); z.mods.push(n); wahl = n.id; m.walls[s] = null; }), false, tr('Modul hier anbauen')),
+      knopf(m.walls[s] ? NAME[m.walls[s]] : tr('Lehne +'), () => aendere(() => m.walls[s] = FOLGE[m.walls[s]]), false, tr('Lehne wechseln: mit Kissen, ohne Kissen, keine')));
     $('griffe').append(el); griffe.push({ el, m, s });
   }
   dreckig = true;
@@ -215,7 +216,7 @@ addEventListener('pointercancel', () => { if (zieh) { zieh.m.x = zieh.x; zieh.m.
 addEventListener('keydown', ev => {
   if (ev.target.matches('input')) return;
   if (ev.key === 'Escape') { if (!$('plan').hidden) return planSchalten(false); wahl = null; baue(); oberflaeche(); }
-  if (ev.key === 'Delete' || ev.key === 'Backspace') [...$('auswahl').querySelectorAll('button')].find(b => b.textContent === 'Entfernen' && !$('auswahl').hidden)?.click();
+  if (ev.key === 'Delete' || ev.key === 'Backspace') [...$('auswahl').querySelectorAll('button')].find(b => b.textContent === tr('Entfernen') && !$('auswahl').hidden)?.click();
   if ((ev.ctrlKey || ev.metaKey) && ev.key === 'z') { ev.preventDefault(); $('zurueck').click(); }
 });
 
@@ -242,15 +243,15 @@ $('kissenweg').onchange = ev => { ohneKissen = ev.target.checked; baue(); };
 $('blick').onclick = ev => ev.target.dataset.v && blick(ev.target.dataset.v);
 $('teilen').onclick = async () => {
   menue(false);
-  try { await navigator.clipboard.writeText(location.href); melde('Link kopiert. Er enthält die ganze Zusammenstellung.'); }
-  catch { prompt('Link zu dieser Zusammenstellung:', location.href); } // Zwischenablage gibt es nur über HTTPS
+  try { await navigator.clipboard.writeText(location.href); melde(tr('Link kopiert. Er enthält die ganze Zusammenstellung.')); }
+  catch { prompt(tr('Link zu dieser Zusammenstellung:'), location.href); } // Zwischenablage gibt es nur über HTTPS
 };
 
 // ---------- Bauplan
 function bauplan() {
-  const b = S.stueckliste(z.mods, z.hoehe, preise, z.rahmen === 'stoff'), g = S.masse(z.mods, z.hoehe), chf = v => Math.round(v).toLocaleString('de-CH');
+  const b = S.stueckliste(z.mods, z.hoehe, preise, z.rahmen === 'stoff'), g = S.masse(z.mods, z.hoehe), chf = v => Math.round(v).toLocaleString(EN ? 'en-CH' : 'de-CH');
   const P = $('planinhalt'), oben = $('plan').scrollTop;
-  P.innerHTML = `  <p>${z.mods.length} Module, ${b.waende.length} Lehnen, ${b.klemmen} Schraubzwingen, ${b.kissen.length} Rückenkissen. Aussen ${g.b / 10} × ${g.t / 10} × ${g.h / 10} cm, rund ${Math.round(b.gewicht)} kg.</p>
+  P.innerHTML = tr`  <p>${z.mods.length} Module, ${b.waende.length} Lehnen, ${b.klemmen} Schraubzwingen, ${b.kissen.length} Rückenkissen. Aussen ${g.b / 10} × ${g.t / 10} × ${g.h / 10} cm, rund ${Math.round(b.gewicht)} kg.</p>
   <p class="wege"><a class="knopf stark" href="aufbau.html#${letzter}">Aufbau ansehen</a> <a class="knopf" href="zuschnitt.html#${letzter}">Mappe für den Baumarkt</a></p>
   <h3>Einkaufen</h3>
   <table><tr><th>Material</th><th class="z">Menge</th><th class="z">CHF je</th><th class="z">CHF</th></tr>
@@ -258,12 +259,12 @@ function bauplan() {
   <tr><td><b>Zusammen</b></td><td></td><td></td><td class="z"><b>${chf(b.summe)}</b></td></tr></table>
   <p class="leise">Die Preise sind grobe Annahmen, keine Angebote. Eigene Preise eintragen, sie bleiben in diesem Browser gespeichert.</p>
   <h3 id="matratzen">Matratzen als Sitzpolster</h3>
-  <p>Eine Matratze von 80 × 200 cm liegt genau auf zwei ganzen und einem halben Sitz. Das spart Schaum, Näharbeit und Fugen, und mit Taschenfedern sitzt es sich gefedert. ${z.polster === 'schaum' ? 'Diese Zusammenstellung rechnet mit Schaum.' : `Diese Zusammenstellung braucht ${b.matten.length}.`}</p>
+  <p>Eine Matratze von 80 × 200 cm liegt genau auf zwei ganzen und einem halben Sitz. Das spart Schaum, Näharbeit und Fugen, und mit Taschenfedern sitzt es sich gefedert. ${z.polster === 'schaum' ? tr('Diese Zusammenstellung rechnet mit Schaum.') : tr`Diese Zusammenstellung braucht ${b.matten.length}.`}</p>
   <h4>Worauf es ankommt</h4>
   <table>${WORAUF.map(([a, t]) => `<tr><td><b>${a}</b></td><td>${t}</td></tr>`).join('')}</table>
   <h4>Beispiele vom Markt</h4>
   <p>Sie zeigen, welche Höhen und Bauarten es gibt. Was es bei dir zu kaufen gibt, hängt vom Land und vom Händler ab.</p>
-  <table><tr><th>Modell</th><th class="z">Höhe</th><th>Aufbau</th><th></th></tr>${BEISPIELE.map(q => `<tr><td><a href="${q.url}" target="_blank" rel="noopener noreferrer">${q.name}</a></td><td class="z">${q.hoehe / 10} cm</td><td>${q.daten}</td><td class="z"><button data-dicke="m${q.hoehe / 10}"${z.polster === 'm' + q.hoehe / 10 ? ' disabled' : ''}>${z.polster === 'm' + q.hoehe / 10 ? 'geplant' : 'so planen'}</button></td></tr>`).join('')}</table>
+  <table><tr><th>Modell</th><th class="z">Höhe</th><th>Bauart</th><th></th></tr>${BEISPIELE.map(q => `<tr><td><a href="${q.url}" target="_blank" rel="noopener noreferrer">${q.name}</a></td><td class="z">${q.hoehe / 10} cm</td><td>${q.daten}</td><td class="z"><button data-dicke="m${q.hoehe / 10}"${z.polster === 'm' + q.hoehe / 10 ? ' disabled' : ''}>${z.polster === 'm' + q.hoehe / 10 ? tr('geplant') : tr('so planen')}</button></td></tr>`).join('')}</table>
   <p class="leise">Angaben der Händler. Als Sofa hat diese Matratzen noch niemand getestet, und Härtegrade sind nicht genormt. Gerechnet wird mit einem Richtpreis je Stück, den du oben in der Einkaufsliste ändern kannst.</p>
   <p class="leise">Entwurf, noch nicht gebaut. Zuerst einen Sitz mit Lehne als Muster bauen und kräftig belasten, vor allem die Lehne. Fang mit einem Sitz mit Lehne als Muster an, die Mappe hat dafür eine eigene kleine Fassung.</p>`;
   $('plan').scrollTop = oben;

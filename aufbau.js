@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { tr } from './sprache.js';
 import * as S from './system.js';
 import { STOFFE, fussFarbe, ladeOderVorlage, packe } from './zustand.js';
 import { renderer, scene, kamera, orbit, sonne, gruppe, mat, abstand, versatzRand } from './szene.js';
@@ -89,9 +90,9 @@ function text() {
   const zeile = l => `<tr><td>${sicher(l.kenn ?? '')}</td><td>${sicher(l.mass)}</td><td>${l.n} ×</td></tr>`;
   if (explo) {
     const alle = new Map(); for (const q of kap.schritte) if (!q.solo) for (const l of q.liste) { const k = (l.kenn ?? '') + l.mass, a = alle.get(k); alle.set(k, { ...l, n: l.n + (a?.n ?? 0) }); }
-    el.innerHTML = `<h2>${kap.id === 'sofa' ? 'Dein Sofa' : kap.name}, alle Teile</h2><table>${[...alle.values()].sort((a, b) => (a.kenn || 'Z').localeCompare(b.kenn || 'Z')).map(zeile).join('')}</table>`; return;
+    el.innerHTML = tr`<h2>${kap.id === 'sofa' ? tr('Dein Sofa') : kap.name}, alle Teile</h2><table>${[...alle.values()].sort((a, b) => (a.kenn || 'Z').localeCompare(b.kenn || 'Z')).map(zeile).join('')}</table>`; return;
   }
-  el.innerHTML = `<div class="nr">${kap.id === 'sofa' ? 'Dein Sofa' : kap.name}, Schritt ${schritt + 1} von ${kap.schritte.length}</div><h2>${s.titel}</h2><p>${s.text}</p>${s.merke ? `<p class="merke">${s.merke}</p>` : ''}<p class="nr">Werkzeug: ${s.werkzeug}</p>${s.liste.length ? `<details${klein.matches && !listeAuf ? '' : ' open'}><summary>Teile für diesen Schritt</summary><table>${s.liste.map(zeile).join('')}</table></details>` : ''}`;
+  el.innerHTML = tr`<div class="nr">${kap.id === 'sofa' ? tr('Dein Sofa') : kap.name}, Schritt ${schritt + 1} von ${kap.schritte.length}</div><h2>${s.titel}</h2><p>${s.text}</p>${s.merke ? `<p class="merke">${s.merke}</p>` : ''}<p class="nr">Werkzeug: ${s.werkzeug}</p>${s.liste.length ? tr`<details${klein.matches && !listeAuf ? '' : ' open'}><summary>Teile für diesen Schritt</summary><table>${s.liste.map(zeile).join('')}</table></details>` : ''}`;
   $('karte').scrollTop = 0; const d = el.querySelector('details'); if (d) d.ontoggle = () => { listeAuf = d.open; };
 }
 
@@ -132,7 +133,7 @@ function marken() {
 }
 
 // ---------- Bedienung
-const spielen = an => { laeuft = an; $('spiel').textContent = an ? 'Anhalten' : 'Abspielen'; };
+const spielen = an => { laeuft = an; $('spiel').textContent = an ? tr('Anhalten') : tr('Abspielen'); };
 function explosion(an) { explo = an; frei = false; spielen(false); $('explo').setAttribute('aria-pressed', an); $('druck').hidden = !an; schritt = -1; stelle(t); kameraZiel(true); weite = an ? 0 : 1; $('zeit').disabled = an; }
 const waehle = i => { lade(i); if (explo) explosion(true); else spielen(true); };
 for (const g of new Set(kapitel.map(k => k.gruppe))) { const b = document.createElement('button'); b.textContent = g; b.onclick = () => waehle(kapitel.findIndex(k => k.gruppe === g)); $('kapitel').append(b); }
