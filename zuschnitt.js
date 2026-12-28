@@ -112,7 +112,7 @@ function aufstellplan() {
   <p>${b.klemmen ? tr`${b.klemmen} Schraubzwingen, ` : ''}${b.kissen.length} Rückenkissen${b.matten.length ? (b.matten.length > 1 ? tr`, ${b.matten.length} Matratzen` : tr(', 1 Matratze')) : ''}. Zuerst alle Sitze hinstellen${b.klemmen ? tr(', dann verbinden') : ''}, dann Roste, Polster und Kissen.</p>`, 'schablone')];
 }
 // ---------- Einkaufsliste
-const einkauf = () => [blatt(tr('Einkaufsliste'), sofa, tr`<p>Holz und Schaum ausführlich auf den folgenden Blättern. Schrauben sind mit 10 % Reserve gerechnet. Preise stehen im Konfigurator unter «Bauplan».</p>
+const einkauf = () => [blatt(tr('Einkaufsliste'), sofa, tr`<p>Holz und Schaum ausführlich auf den folgenden Blättern. Schrauben sind mit 10 % Reserve gerechnet.</p>
   <table><tr><th></th><th>Was</th><th class="z">Menge</th></tr>${b.kauf.map(k => `<tr><td>${kasten}</td><td>${k.text}</td><td class="z">${komma(k.n)} ${k.e}</td></tr>`).join('')}</table>`, 'anleitung')];
 // ---------- Für die Näherei
 function naeherei() {
@@ -205,7 +205,7 @@ function polster() {
 }
 
 function zeige() {
-  b = S.stueckliste(z.mods, z.hoehe, S.PREISE, z.rahmen === 'stoff', lattenKaufen);
+  b = S.stueckliste(z.mods, z.hoehe, z.rahmen === 'stoff', lattenKaufen);
   const s = [...start(), ...einkauf(), ...holz(), ...werkzeichnungen(), ...lageplaene(), ...aufstellplan(), ...polster(), ...naeherei()].filter(q => an[q.teil]);
   $('auswahl').open = !matchMedia('(max-width:820px),(max-height:500px)').matches || $('auswahl').open;
   $('mappe').innerHTML = s.map((q, i) => tr`<section class="blatt"><header><h1>${q.titel}</h1><span>${q.rechts}</span></header>${q.inhalt}<footer>Achtzig, ${sofa}. Blatt ${i + 1} von ${s.length}</footer></section>`).join('');

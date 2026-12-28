@@ -364,10 +364,8 @@ export function packeStoff(teile) {
 // Nutzbare Fläche nach dem Besäumen: je 10 mm Rand rundum
 export const RAND = 10;
 export const STOFFKENN = { 'Matratze Hülle': 'MA', 'Matratze Ende': 'ME', 'Matratze Unten': 'MU', 'Sitz Unten': 'UU', 'Kissen Unten': 'YU', 'Sitz Hülle': 'U', 'Sitz Seite': 'V', Husse: 'W', 'Husse Seite': 'X', 'Kissen Hülle': 'Y', 'Kissen Seite': 'Z', 'Kissen Lasche': 'ZL', Rahmen: 'RB' };
-// Stand 27.12.2026. Schaum, Kantholz und M8 nach gefundenen Preisen (siehe pruefung.md), Birke, Möbelstoff und Kleinteile angenommen.
-export const PREISE = { m18: 100, m22: 125, m25: 150, ply18: 160, ply5: 65, kantholz: 16.6, kern: 230, auflage: 70, ruecken: 173, wandschaum: 22, stoff: 35, unterstoff: 8, vlies: 6, m8: .6, holzschraube: .12, reiss: 3, klett: 2.5, zwinge: 5, gurt: 1.5, klein: 100 };
 
-export function stueckliste(mods, hoehe = 'klassisch', preise = PREISE, rahmenStoff = false, lattenKaufen = false) {
+export function stueckliste(mods, hoehe = 'klassisch', rahmenStoff = false, lattenKaufen = false) {
   const teile = [], schaum = { kern: [], auflage: [], ruecken: [] }, stoff = [], unter = [], schrauben = {}, W = waende(mods, hoehe), K = kissen(mods, hoehe);
   const st = (name, b, l) => stoff.push({ name, b: l, l: b }); // Reihen laufen quer über die 140er-Bahn
   const un = (name, b, l) => unter.push({ name, b: l, l: b });
@@ -418,16 +416,15 @@ export function stueckliste(mods, hoehe = 'klassisch', preise = PREISE, rahmenSt
   const stoffM = m(plan.stoff.y * 1.05); // 5 % fürs Einlaufen beim Vorwaschen
   const wandflaeche = W.reduce((a, w) => a + ((w.H - VORNE_AB) * 1.02 + 90 + w.H - 120) * w.len + 4 * 150 * (w.H - 120), 0) * 1.1; // Stirnseiten doppelt
   // Die letzte Birkenplatte wird nur so breit gekauft wie nötig (auf 10 cm gerundet)
-  const letzte = plan.ply18.at(-1), breit = letzte ? Math.min(1250, Math.ceil((letzte.y + 20) / 100) * 100) : 0, tafeln = plan.ply18.length - 1 + breit / 1250;
-  const flaeche = pl => pl.flatMap(t => t.teile).reduce((n, t) => n + t.l * t.b, 0) / 1.6e6; // Schaum wird auf Mass verkauft
+  const letzte = plan.ply18.at(-1), breit = letzte ? Math.min(1250, Math.ceil((letzte.y + 20) / 100) * 100) : 0;
   const kauf = [
-    ['ply18', tr`Birkensperrholz 18 mm, 250 × 125 cm${breit && breit < 1250 ? tr`, letzte Tafel nur 250 × ${breit / 10} cm` : ''}`, plan.ply18.length, tr('Tafeln'), tafeln],
+    ['ply18', tr`Birkensperrholz 18 mm, 250 × 125 cm${breit && breit < 1250 ? tr`, letzte Tafel nur 250 × ${breit / 10} cm` : ''}`, plan.ply18.length, tr('Tafeln')],
     ['ply5', tr`Pappelsperrholz 5 mm, 250 × 125 cm`, plan.ply5.length, tr('Tafeln')],
     ['kantholz', tr('Rahmenholz 44 × 44 mm gehobelt, 240 cm'), plan.kantholz.length, tr('Stück')],
-    [polsterArt, tr`Matratze 80 × 200 cm, ${M.polster / 10} cm hoch, fest, Richtpreis`, matten.length, tr('Stück')],
-    ['kern', tr`Kaltschaum RG 40, 5 kPa, ${M.kern / 10} cm, 200 × 80 cm (Sitzkern)`, plan.kern.length, tr('Platten'), flaeche(plan.kern) * M.kern / 120],
-    ['auflage', tr('Kaltschaum RG 35, 2 bis 2,5 kPa, 4 cm, 200 × 80 cm (Auflage, Rückenkissen vorne)'), plan.auflage.length, tr('Platten'), flaeche(plan.auflage)],
-    ['ruecken', tr('Schaum RG 30, 1,5 bis 2 kPa, 10 cm, 200 × 80 cm (Rücken)'), plan.ruecken.length, tr('Platten'), flaeche(plan.ruecken)],
+    [polsterArt, tr`Matratze 80 × 200 cm, ${M.polster / 10} cm hoch, fest`, matten.length, tr('Stück')],
+    ['kern', tr`Kaltschaum RG 40, 5 kPa, ${M.kern / 10} cm, 200 × 80 cm (Sitzkern)`, plan.kern.length, tr('Platten')],
+    ['auflage', tr('Kaltschaum RG 35, 2 bis 2,5 kPa, 4 cm, 200 × 80 cm (Auflage, Rückenkissen vorne)'), plan.auflage.length, tr('Platten')],
+    ['ruecken', tr('Schaum RG 30, 1,5 bis 2 kPa, 10 cm, 200 × 80 cm (Rücken)'), plan.ruecken.length, tr('Platten')],
     ['wandschaum', tr('Schaum 1 cm, 200 × 100 cm (Polster der Lehnen)'), Math.ceil(wandflaeche / 2e6), tr('Platten')],
     ['stoff', tr('Möbelstoff 140 cm breit, waschbar, ab 30 000 Martindale'), stoffM, 'm'],
     ['unterstoff', tr('Einfacher Baumwollstoff 140 cm breit (Unterseiten, Laschen)'), m(plan.unter.y * 1.05), 'm'],
@@ -437,12 +434,12 @@ export function stueckliste(mods, hoehe = 'klassisch', preise = PREISE, rahmenSt
     ['gurt', tr('Gurtband 30 bis 40 mm (Rollroste)'), m(gurt), 'm'],
     ['zwinge', tr('Schraubzwinge, 100 mm Spannweite, 50 mm Ausladung (hält zwei Sitze zusammen)'), sMod, tr('Stück')],
     ...Object.entries(schrauben).map(([t, n]) => ['holzschraube', tr`Holzschraube ${dez(t).replace('x', ' × ')}${/^(4x20|3.5x16)$/.test(t) ? '' : tr(', Teilgewinde')} (mit 10 % Reserve)`, Math.ceil(n * 1.1 / 10) * 10, tr('Stück')]),
-    ['klein', tr('Holzleim, Sprühkleber, dünne Folie zum Einziehen der Polster, Garn, Schleifpapier, Holzöl, Holzbeize für die Füsse, Filzgleiter'), mods.length ? 1 : 0, 'pauschal'],
-  ].filter(k => k[2] > 0).map(([key, text, n, e, anteil]) => ({ key, text, n, e, chf: (anteil ?? n) * preise[key] }));
+    ['klein', tr('Holzleim, Sprühkleber, dünne Folie zum Einziehen der Polster, Garn, Schleifpapier, Holzöl, Holzbeize für die Füsse, Filzgleiter'), mods.length ? 1 : 0, tr('Satz')],
+  ].filter(k => k[2] > 0).map(([key, text, n, e]) => ({ key, text, n, e }));
   const vol = t => (t.cut[1] ? t.cut[0] * t.cut[1] * (t.mat === 'ply18' ? 18 : 5) : t.s[0] * t.s[1] * t.s[2]) / 1e9;
   const gewicht = teile.reduce((g, t) => g + vol(t) * (t.mat === 'ply18' ? 680 : 480), 0) +
     mods.filter(m => m.top === 'p').reduce((g, m) => g + m.w * m.d * M.polster / 1e9 * 45, 0) + K.reduce((g, k) => g + k.len * k.H * KISSEN / 1e9 * 30, 0) + stoffM * 0.6;
-  return { gruppen: Object.values(gruppen).sort((a, b) => a.kenn[0].localeCompare(b.kenn[0]) || b.cut[0] - a.cut[0]), schrauben, plan, kauf, stoffM, summe: kauf.reduce((s, k) => s + k.chf, 0), gewicht, waende: W, kissen: K, matten, klemmen: sMod, letzteBreite: breit };
+  return { gruppen: Object.values(gruppen).sort((a, b) => a.kenn[0].localeCompare(b.kenn[0]) || b.cut[0] - a.cut[0]), schrauben, plan, kauf, stoffM, gewicht, waende: W, kissen: K, matten, klemmen: sMod, letzteBreite: breit };
 }
 
 // ---------- Vorlagen

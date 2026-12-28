@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { tr, dez, EN } from './sprache.js';
+import { tr, dez } from './sprache.js';
 import * as S from './system.js';
 import { BEISPIELE, WORAUF } from './matratzen.js';
 import { STOFFE, RAHMEN, fussFarbe, packe, packeAus, ausHash } from './zustand.js';
@@ -10,8 +10,6 @@ const $ = id => document.getElementById(id);
 // ---------- Zustand
 let z = { mods: S.ausVorlage('recamiere'), stoff: 'nebel', rahmen: 'birke', hoehe: 'klassisch', fuss: 'normal', polster: 'schaum', fusston: 'dunkel' };
 let dreckig = true, griffe = [], wahl = null, modus = 'fertig', explo = 0, ohneKissen = false, vorlage = 'recamiere';
-let preise = { ...S.PREISE };
-try { preise = { ...preise, ...JSON.parse(localStorage.getItem('achtzig-preise-2') || '{}') }; } catch { /* ohne Speicher */ }
 const packen = () => packe(z);
 function auspacken(t) { const n = packeAus(t); if (n) z = n; return !!n; }
 if (location.hash.length > 1 && auspacken(ausHash())) vorlage = null;
@@ -249,15 +247,13 @@ $('teilen').onclick = async () => {
 
 // ---------- Bauplan
 function bauplan() {
-  const b = S.stueckliste(z.mods, z.hoehe, preise, z.rahmen === 'stoff'), g = S.masse(z.mods, z.hoehe), chf = v => Math.round(v).toLocaleString(EN ? 'en-CH' : 'de-CH');
+  const b = S.stueckliste(z.mods, z.hoehe, z.rahmen === 'stoff'), g = S.masse(z.mods, z.hoehe);
   const P = $('planinhalt'), oben = $('plan').scrollTop;
   P.innerHTML = tr`  <p>${z.mods.length} Module, ${b.waende.length} Lehnen, ${b.klemmen} Schraubzwingen, ${b.kissen.length} Rückenkissen. Aussen ${g.b / 10} × ${g.t / 10} × ${g.h / 10} cm, rund ${Math.round(b.gewicht)} kg.</p>
   <p class="wege"><a class="knopf stark" href="aufbau.html#${letzter}">Aufbau ansehen</a> <a class="knopf" href="zuschnitt.html#${letzter}">Mappe für den Baumarkt</a></p>
   <h3>Einkaufen</h3>
-  <table><tr><th>Material</th><th class="z">Menge</th><th class="z">CHF je</th><th class="z">CHF</th></tr>
-  ${b.kauf.map(k => `<tr><td>${k.text}</td><td class="z">${k.n} ${k.e}</td><td class="z"><input type="number" min="0" step="0.5" data-p="${k.key}" value="${preise[k.key]}" aria-label="Preis ${k.text}"></td><td class="z">${chf(k.chf)}</td></tr>`).join('')}
-  <tr><td><b>Zusammen</b></td><td></td><td></td><td class="z"><b>${chf(b.summe)}</b></td></tr></table>
-  <p class="leise">Die Preise sind grobe Annahmen, keine Angebote. Eigene Preise eintragen, sie bleiben in diesem Browser gespeichert.</p>
+  <table><tr><th>Material</th><th class="z">Menge</th></tr>
+  ${b.kauf.map(k => `<tr><td>${k.text}</td><td class="z">${k.n} ${k.e}</td></tr>`).join('')}</table>
   <h3 id="matratzen">Matratzen als Sitzpolster</h3>
   <p>Eine Matratze von 80 × 200 cm liegt genau auf zwei ganzen und einem halben Sitz. Das spart Schaum, Näharbeit und Fugen, und mit Taschenfedern sitzt es sich gefedert. ${z.polster === 'schaum' ? tr('Diese Zusammenstellung rechnet mit Schaum.') : tr`Diese Zusammenstellung braucht ${b.matten.length}.`}</p>
   <h4>Worauf es ankommt</h4>
@@ -265,12 +261,10 @@ function bauplan() {
   <h4>Beispiele vom Markt</h4>
   <p>Sie zeigen, welche Höhen und Bauarten es gibt. Was es bei dir zu kaufen gibt, hängt vom Land und vom Händler ab.</p>
   <table><tr><th>Modell</th><th class="z">Höhe</th><th>Bauart</th><th></th></tr>${BEISPIELE.map(q => `<tr><td><a href="${q.url}" target="_blank" rel="noopener noreferrer">${q.name}</a></td><td class="z">${q.hoehe / 10} cm</td><td>${q.daten}</td><td class="z"><button data-dicke="m${q.hoehe / 10}"${z.polster === 'm' + q.hoehe / 10 ? ' disabled' : ''}>${z.polster === 'm' + q.hoehe / 10 ? tr('geplant') : tr('so planen')}</button></td></tr>`).join('')}</table>
-  <p class="leise">Angaben der Händler. Als Sofa hat diese Matratzen noch niemand getestet, und Härtegrade sind nicht genormt. Gerechnet wird mit einem Richtpreis je Stück, den du oben in der Einkaufsliste ändern kannst.</p>
+  <p class="leise">Angaben der Händler. Als Sofa hat diese Matratzen noch niemand getestet, und Härtegrade sind nicht genormt.</p>
   <p class="leise">Entwurf, noch nicht gebaut. Zuerst einen Sitz mit Lehne als Muster bauen und kräftig belasten, vor allem die Lehne. Fang mit einem Sitz mit Lehne als Muster an, die Mappe hat dafür eine eigene kleine Fassung.</p>`;
   $('plan').scrollTop = oben;
-  P.querySelectorAll('input').forEach(i => i.addEventListener('focus', () => setTimeout(() => i.scrollIntoView({ block: 'center' }), 350))); // über die Tastatur holen
   P.querySelectorAll('[data-dicke]').forEach(k => k.onclick = () => polsterWahl(k.dataset.dicke));
-  P.querySelectorAll('[data-p]').forEach(i => i.onchange = () => { preise[i.dataset.p] = Math.max(0, +i.value || 0); try { localStorage.setItem('achtzig-preise-2', JSON.stringify(preise)); } catch { /* egal */ } bauplan(); });
 }
 function planSchalten(auf) { $('plan').hidden = !auf; $('bauen').setAttribute('aria-expanded', auf); if (auf) bauplan(); }
 $('bauen').onclick = () => planSchalten($('plan').hidden); $('planzu').onclick = () => planSchalten(false);

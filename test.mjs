@@ -11,7 +11,7 @@ for (const h of ['klassisch', 'hoch']) for (const k in S.VORLAGEN) {
   const n = b.gruppen.filter(x => x.mat === 'ply18').reduce((s, x) => s + x.n, 0), P = flaeche(b.plan.ply18);
   assert.equal(P.length, n); assert.deepEqual([...new Set(P.map(t => t.b))].filter(v => ![62, 70, 100, 120, 137, 400, 800].includes(v) && !(v > 340 && v < 480)), [], 'fremde Streifenbreite'); // Baumarkt: nur Rechtecke in wenigen Breiten
   for (const c of b.kissen) assert([400, 540, 670, 800].includes(c.len), `Kissen ${c.len}`);
-  if (h === 'klassisch') console.log(k.padEnd(10), `${g.b / 10}×${g.t / 10}×${g.h / 10} cm`, 'Liege', S.liegeflaeche(mods).join('×'), 'ply18', b.plan.ply18.length, 'ply5', b.plan.ply5.length, 'Stoff', b.stoffM, 'm', Math.round(b.gewicht), 'kg', 'CHF', Math.round(b.summe));
+  if (h === 'klassisch') console.log(k.padEnd(10), `${g.b / 10}×${g.t / 10}×${g.h / 10} cm`, 'Liege', S.liegeflaeche(mods).join('×'), 'ply18', b.plan.ply18.length, 'ply5', b.plan.ply5.length, 'Stoff', b.stoffM, 'm', Math.round(b.gewicht), 'kg');
 }
 assert.equal(S.stueckliste([S.modul(0, 0), S.modul(0, 800), S.modul(0, 1600, 800, 400)]).plan.kern.length, 1); // 80 + 80 + 40 = eine Platte
 assert.match(S.pruefe([S.modul(0, 0, 800, 800, 'LLLL')]), /Vier/); assert.match(S.pruefe([S.modul(0, 0), S.modul(400, 0)]), /schon/); assert.match(S.pruefe([S.modul(0, 0, 800, 400, 'L---')]), /kippt/);
