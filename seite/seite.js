@@ -37,4 +37,7 @@ const zeig = () => { let n = -1; ab.forEach((t, i) => { if (bv.currentTime >= t 
 li.forEach((l, i) => l.firstElementChild.onclick = () => { delete bv.dataset.halt; if (!bv.src) bv.src = bv.dataset.src; const los = () => { bv.currentTime = ab[i]; start(bv); }; if (bv.readyState) los(); else { bv.addEventListener('loadedmetadata', los, { once: true }); bv.load(); } });
 
 // Film
-const D = $('film'), fv = D.querySelector('video'); document.querySelectorAll('[data-film]').forEach(b => b.onclick = () => { D.showModal(); if (EN) for (const s of fv.textTracks) s.mode = s.language === 'en' ? 'showing' : 'disabled'; fv.play().catch(() => {}); }); $('filmzu').onclick = () => D.close(); D.onclose = () => fv.pause(); D.onclick = e => { if (e.target === D) D.close(); };
+const rahmen = document.querySelector('.film'); document.querySelectorAll('[data-film]').forEach(b => b.onclick = () => {
+  if (!rahmen.querySelector('iframe')) { const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/t5SmPErGJXM?autoplay=1&rel=0&playsinline=1&hl=${EN ? 'en&cc_load_policy=1&cc_lang_pref=en' : 'de'}`; f.title = tr('Film über Achtzig'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; rahmen.replaceChildren(f); }
+  if (!rahmen.contains(b)) rahmen.scrollIntoView({ block: 'center' });
+});
