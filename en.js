@@ -257,7 +257,7 @@ export default {
   "Fang mit einem Sitz an": "Start with one seat",
   "Der Rest kann später kommen.": "The rest can come later.",
   "Film ansehen": "Watch the film",
-  "Achtzig ist Open Source: Konstruktion und Pläne unter CERN-OHL-P, der Programmcode unter MIT. Bilder und Film stammen aus dem 3D-Modell, die Stimme im Film ist künstlich.": "Achtzig is open source: design and plans under CERN-OHL-P, program code under MIT. Images and film come from the 3D model, and the voice in the film is synthetic.",
+  "Achtzig ist ein Hobbyprojekt zum Mitmachen und Open Source: Konstruktion und Pläne unter CERN-OHL-P, der Programmcode unter MIT. Bilder und Film stammen aus dem 3D-Modell, die Stimme im Film ist künstlich.": "Achtzig is a community hobby project and open source: design and plans under CERN-OHL-P, program code under MIT. Images and film come from the 3D model, and the voice in the film is synthetic.",
   "Alle Seiten": "All pages",
   "Aufbau in 3D": "Assembly in 3D",
   "Pläne zum Drucken": "Plans to print",
