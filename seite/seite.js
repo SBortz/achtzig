@@ -38,6 +38,6 @@ li.forEach((l, i) => l.firstElementChild.onclick = () => { delete bv.dataset.hal
 
 // Film
 const rahmen = document.querySelector('.film'); document.querySelectorAll('[data-film]').forEach(b => b.onclick = () => {
-  if (!rahmen.querySelector('iframe')) { const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${EN ? 'dWQKTMbNjL0' : 't5SmPErGJXM'}?autoplay=1&rel=0&playsinline=1&hl=${EN ? 'en' : 'de'}`; f.title = tr('Film über Achtzig'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; rahmen.replaceChildren(f); }
+  if (!rahmen.querySelector('iframe')) { const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${EN ? 'Oq6GSTSABxA' : 'LDweMVEO4-Q'}?autoplay=1&rel=0&playsinline=1&hl=${EN ? 'en' : 'de'}`; f.title = tr('Film über Achtzig'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; rahmen.replaceChildren(f); }
   if (!rahmen.contains(b)) rahmen.scrollIntoView({ block: 'center' });
 });
