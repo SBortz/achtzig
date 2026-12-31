@@ -2,7 +2,7 @@
 
 *[English below](#english)*
 
-**Das Sofa, das mit umzieht.** Ein modulares Sofa zum Selberbauen, aus Holz vom Baumarkt. Alle Sitze haben dasselbe Mass, 80 × 80 cm, und lassen sich immer wieder neu zusammenstellen.
+**Das Sofa, das mit umzieht.** Ein modulares Sofa zum Selberbauen, aus Holz vom Baumarkt. Jede Sitzfläche misst 80 × 80 cm, die Lehnen kommen aussen dazu. Du planst deine Form, baust die Sitze einmal, und das Sofa kann mitwachsen und mit umziehen.
 
 **[achtzig.ch](https://achtzig.ch)** · [Konfigurator](https://achtzig.ch/konfigurator.html) · [Zusammenbau in 3D](https://achtzig.ch/aufbau.html) · [Pläne zum Drucken](https://achtzig.ch/zuschnitt.html)
 
@@ -56,7 +56,7 @@ Nachbauen, verändern, weitergeben und verkaufen ist erlaubt.
 
 ## English
 
-**The sofa that moves with you.** Achtzig (German for “eighty”) is an open-source modular sofa you can build yourself from hardware-store wood. Every seat has the same footprint, 80 × 80 cm, so you can rearrange them again and again. Two and a half seats take an ordinary 80 × 200 cm mattress, or you use foam.
+**The sofa that moves with you.** Achtzig (German for “eighty”) is an open-source modular sofa you can build yourself from hardware-store wood. Every seating area measures 80 × 80 cm, with the backrests added on the outside. Plan your shape, build the seats once, and the sofa can grow and move with you. Two and a half seats take an ordinary 80 × 200 cm mattress, or you use foam.
 
 **[achtzig.ch](https://achtzig.ch/?lang=en)** · [Configurator](https://achtzig.ch/konfigurator.html?lang=en) · [Assembly in 3D](https://achtzig.ch/aufbau.html?lang=en) · [Plans to print](https://achtzig.ch/zuschnitt.html?lang=en)
 
