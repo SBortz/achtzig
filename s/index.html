@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Seite</title>
+<style>body{margin:0;background:#fbf5e9;color:#3b2f26;font:20px/1.6 Georgia,serif}#w{padding:20vh 24px;text-align:center}</style></head>
+<body><p id="w">Einen Moment bitte …</p>
+<script>
+const w=document.getElementById('w'),hol=async(k,n)=>{const r=await fetch('/s/'+n+'.bin');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))};
+const ladeFilm=async k=>{const v=document.querySelector('video[data-b]'),t=document.getElementById('lade');if(v)try{v.src=URL.createObjectURL(new Blob([await hol(k,v.dataset.b)],{type:'video/mp4'}));t.textContent='Zum Abspielen auf das Bild tippen.'}catch(e){t.textContent='Der Film konnte nicht geladen werden. Bitte lade die Seite noch einmal neu.'}};
+(async()=>{try{
+  const s=location.hash.slice(1).replace(/[^0-9a-zA-Z]/g,'');if(s.length!==24)throw 0;
+  const k=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)),'AES-GCM',false,['decrypt']);
+  document.body.innerHTML=new TextDecoder().decode(await hol(k,'0'));document.title=document.querySelector('h1').textContent;
+  const pv=document.querySelector('video[data-p]');if(pv)pv.poster=URL.createObjectURL(new Blob([await hol(k,pv.dataset.p)],{type:'image/jpeg'}));
+  const film=ladeFilm(k);
+  for(const i of document.querySelectorAll('img[data-b]')){i.src=URL.createObjectURL(new Blob([await hol(k,i.dataset.b)],{type:'image/jpeg'}));i.onclick=()=>{const v=document.createElement('div');v.style.cssText='position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;cursor:zoom-out;z-index:9;overflow:auto';const g=new Image;g.src=i.src;g.style.cssText='max-width:100%;max-height:100%;width:auto;border-radius:0;aspect-ratio:auto;object-fit:contain;cursor:zoom-out';v.append(g);v.onclick=()=>v.remove();document.body.append(v)}}
+  await film;
+}catch(e){w.textContent='Der Link ist nicht vollständig. Bitte öffne ihn noch einmal direkt aus der Nachricht.'}})();
+</script></body></html>
